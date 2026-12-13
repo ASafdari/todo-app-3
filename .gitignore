@@ -2,3 +2,5 @@ docs/ui/references/*
 !docs/ui/references/sources.md
 CLAUDE.local.md
 .claude/settings.local.json
+docs/ui/shots/
+.impeccable/

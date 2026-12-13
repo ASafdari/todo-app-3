@@ -18,7 +18,7 @@
   <!-- read by `factory`: the slash command the next session starts with.
        Leave it on the current phase until that phase is approved. `none` when
        the next step is mine (merging PRs, a decision). -->
-- **Next step:** start /ui-design; the spec was approved on 2026-12-07
+- **Next step:** foundation (steps 8–12): tokens from direction A, components, shell, reference screen
 
 ## Slices
 <!-- One row per slice of docs/design.md's slice map, written by /design. A
@@ -34,8 +34,9 @@
 ## Late questions
 <!-- One line each, also once answered: add the date and the file that holds
      the answer. `/retro` reads them and then removes the answered ones. -->
-- none
+- Keycloak sign-in/registration theme: owner wants it themed (gate 1, 2026-12-13); spec has no AC for it. Spec change needed: scope, which pages, and how the theme is deployed (product owner). Phase that should have caught it: spec
 
 ## Notes that must survive
 <!-- Delete a note, a blocker or an open decision when it no longer holds. -->
-- none
+- Branch: docs/ui-design-todo-pilot on main (not pushed; spec commits are its first two)
+- Stale `.git/config.lock` blocks writing upstream config; `git push -u` may fail on it
