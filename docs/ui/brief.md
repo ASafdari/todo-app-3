@@ -1,7 +1,8 @@
 # UI brief: Todo pilot
 
-Status: Direction approved
+Status: Foundation approved
 Direction approved 2026-12-13: A · Sticky board
+Foundation approved 2026-12-17 (product owner, gate 2)
 Spec: docs/spec.md · Track: product
 
 <!-- Lines marked `ask` are asked in one AskUserQuestion batch. A gap stays
@@ -55,14 +56,28 @@ gathered. At least 2 come from real products doing the same job.
 ## Budget
 - Review rounds (ui-judge and ux-critic together): 3 for the foundation, 2 per
   slice (owner, default)
-- Motion: none (owner)
+- Motion: CSS entry motion only (owner, gate 2, 2026-12-13): the flash and an added or restored row ease in as the page loads; reduced motion respected; no exit motion (R4 full page loads, AC-029 no timer). One motion round after the foundation is approved
+
+### Motion spec (approved foundation, motion round 2026-12-17)
+Reference: dribble-5 cards fade and rise in (~470 ms); here one element enters at a time, so it is shorter. Motion tokens only; no new token.
+
+| Element | Trigger | Property | Duration | Easing | Reduced motion |
+|---|---|---|---|---|---|
+| Flash (`.flash`) | page load with a flash | opacity 0→1, translateY(-8px→0) | `duration.base` | `ease.standard` | appears at once |
+| Added row (`.todo.is-entering`) | page load after an add (server marks the new todo) | opacity 0→1, translateY(8px→0), delayed by `duration.fast` so the flash leads | `duration.base` | `ease.standard` | appears at once |
+| Restored row (`.todo.is-entering`) | page load after Undo restores a todo | same as added row | `duration.base` | `ease.standard` | appears at once |
+
+- CSS `@keyframes` with `animation-fill-mode: both`; no JS, no exit motion, no height animation (layout is final at first paint, so nothing below shifts).
+- Fonts: the first paint uses the fallback font, then swaps (`font-display: swap`), which reflows rows during the entry. For /design: preload the two woff2 files, and pick `font-display: optional` or a size-adjusted fallback.
+- Everything else stays instant, including ticking off (the row moves group on reload) and the drag (AC-041).
+- Which row gets `is-entering` is decided on the server for the one redirect after the add or the Undo; a reload of the same page shows no motion. TBD for /design: how the server carries that (e.g. the todo id in the flash cookie).
 - Stop rule: both reviewers approve, or the budget runs out; the rest goes to
   the gate as decisions
 
 ## Direction (after gate 1)
-- Chosen: <name>
+- Chosen: A · Sticky board
 - Palette, type, layout idea and principle: see `directions/notes.md`
-- What I changed in it:
+- What I changed in it: dark on an ink-plum ground; a second alarm red for text on pastels; "Todo" in the header; "Due today" (gate 1). Foundation round 1: add form sticky at the bottom on phone and tablet; flashes name the todo; list actions shown in the band, not in a menu; a reorder handle per row (hold to drag, tap for arrows).
 
 ## Motion spec (after the screens pass)
 | Element | Trigger | Property | Duration token | Easing token | Reduced motion |

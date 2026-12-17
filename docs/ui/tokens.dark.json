@@ -1,0 +1,63 @@
+{
+  "$description": "Dark overrides on an ink-plum ground (gate 1: no near-black). Pastel notes, lime and their on-colours stay as in light.",
+  "color": {
+    "paper": {
+      "$value": "#1E1626"
+    },
+    "surface": {
+      "$value": "#2A2133"
+    },
+    "surface-muted": {
+      "$value": "#382D43"
+    },
+    "ink": {
+      "$value": "#F6F1FA"
+    },
+    "ink-muted": {
+      "$value": "#D2C8DC"
+    },
+    "divider": {
+      "$value": "#6A5D77"
+    },
+    "disabled-ink": {
+      "$value": "#A398AE"
+    },
+    "disabled-border": {
+      "$value": "#6A5D77"
+    },
+    "focus": {
+      "$value": "#D4FF3F"
+    },
+    "danger": {
+      "$value": "#FF9A8F"
+    },
+    "on-danger": {
+      "$value": "#000000"
+    },
+    "tint": {
+      "lilac": {
+        "$value": "#503C6F"
+      },
+      "mint": {
+        "$value": "#294C31"
+      },
+      "sky": {
+        "$value": "#2A495E"
+      },
+      "peach": {
+        "$value": "#584024"
+      }
+    }
+  },
+  "shadow": {
+    "note": {
+      "$value": {
+        "offsetX": "10px",
+        "offsetY": "18px",
+        "blur": "28px",
+        "spread": "-10px",
+        "color": "#0A050FCC"
+      }
+    }
+  }
+}

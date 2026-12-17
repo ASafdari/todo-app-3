@@ -1,0 +1,26 @@
+{
+  "target": "screens/list.html",
+  "budget": 3,
+  "width": 390,
+  "steps": [
+    {
+      "name": "tap-new-todo",
+      "do": [{ "click": "role=textbox[name=\"New todo\"]" }],
+      "expect": [{ "selector": "role=textbox[name=\"New todo\"]", "visible": true }]
+    },
+    {
+      "name": "type-title",
+      "do": [{ "fill": "role=textbox[name=\"New todo\"]", "value": "Buy oat milk" }],
+      "expect": [{ "selector": "role=textbox[name=\"New todo\"]", "value": "Buy oat milk" }]
+    },
+    {
+      "name": "press-enter",
+      "do": [{ "press": "Enter" }],
+      "expect": [
+        { "selector": "role=list[name=\"Open todos\"] >> nth=0 >> role=listitem >> nth=-1", "text": "Buy oat milk" },
+        { "selector": "role=status", "text": "Added: Buy oat milk" },
+        { "selector": "role=textbox[name=\"New todo\"]", "value": "" }
+      ]
+    }
+  ]
+}

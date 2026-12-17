@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Todo</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="reference.css">
+</head>
+<body>
+
+<!-- 1. Default -->
+<section class="mock" id="s-default" aria-labelledby="s-default-l">
+  <p class="mock-label wrap" id="s-default-l"><b>1. Default.</b> Open todos in manual order; completed collapsed. Below 1024 px the add form is docked to the bottom of the screen. Each row shows Delete (1 tap, with Undo), Edit (3 taps: open, change, save) and the reorder handle. This state is clickable: tick a todo, Undo, add, delete, or tap a row’s handle and use its arrows.</p>
+  <header class="app-header">
+    <div class="wrap topbar">
+      <a class="back" href="overview.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Your lists</a>
+      <div class="account">
+        <a class="avatar" href="settings.html" aria-label="Signed in as Sam Nakamura">SN</a>
+        <form method="post" action="#signout"><button class="text-btn signout" type="submit">Sign out</button></form>
+      </div>
+    </div>
+  </header>
+  <div class="band is-lilac">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="band-title-row"><h1 class="band-title">Home</h1><a class="icon-btn band-rename" href="rename-list.html" aria-label="Rename 'Home'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="band-line">
+          <p class="band-meta">8 open, <span class="od">1 overdue</span></p>
+          <nav class="band-actions" aria-label="List actions">
+            <a class="btn btn-secondary band-new" href="#add"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>New todo</a>
+            <a class="btn btn-secondary" href="confirm-mark-done.html">Mark all done</a>
+            <a class="text-btn" href="confirm-clear.html">Clear completed</a>
+            <a class="btn btn-danger btn-icon" href="confirm-delete-list.html" aria-label="Delete list 'Home'" title="Delete list 'Home'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main class="wrap page list-page has-dock is-lilac"><div class="groups">
+  <ol class="todos" aria-label="Open todos">
+    <li class="todo" id="todo-1">
+      <form method="post" action="#done"><button class="done-btn" type="submit" aria-label="Mark 'Book the boiler service' done"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+      <div class="todo-body"><p class="todo-title">Book the boiler service</p><p class="todo-meta overdue"><span>Due 9 Dec</span><span class="badge">Overdue<span class="vh">: the due date has passed in your timezone</span></span></p></div>
+      <div class="row-tools"><form method="post" action="#delete"><button class="icon-btn icon-btn-danger" type="submit" aria-label="Delete 'Book the boiler service'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><a class="icon-btn" href="#edit" aria-label="Edit 'Book the boiler service'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="reorder"><summary aria-label="Reorder 'Book the boiler service'"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></summary><div class="reorder-arrows"><form method="post" action="#down"><button class="arrow-btn" type="submit" aria-label="Move 'Book the boiler service' down"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M5 11l5 4.5 5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></div></details></div>
+    </li>
+    <li class="todo" id="todo-2">
+      <form method="post" action="#done"><button class="done-btn" type="submit" aria-label="Mark 'Water the plants' done"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+      <div class="todo-body"><p class="todo-title">Water the plants</p></div>
+      <div class="row-tools"><form method="post" action="#delete"><button class="icon-btn icon-btn-danger" type="submit" aria-label="Delete 'Water the plants'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><a class="icon-btn" href="#edit" aria-label="Edit 'Water the plants'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="reorder"><summary aria-label="Reorder 'Water the plants'"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></summary><div class="reorder-arrows"><form method="post" action="#up"><button class="arrow-btn" type="submit" aria-label="Move 'Water the plants' up"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 15.5v-11M5 9l5-4.5L15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><form method="post" action="#down"><button class="arrow-btn" type="submit" aria-label="Move 'Water the plants' down"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M5 11l5 4.5 5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></div></details></div>
+    </li>
+    <li class="todo" id="todo-3">
+      <form method="post" action="#done"><button class="done-btn" type="submit" aria-label="Mark 'Replace the hallway bulb' done"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+      <div class="todo-body"><p class="todo-title">Replace the hallway bulb</p></div>
+      <div class="row-tools"><form method="post" action="#delete"><button class="icon-btn icon-btn-danger" type="submit" aria-label="Delete 'Replace the hallway bulb'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><a class="icon-btn" href="#edit" aria-label="Edit 'Replace the hallway bulb'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="reorder"><summary aria-label="Reorder 'Replace the hallway bulb'"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></summary><div class="reorder-arrows"><form method="post" action="#up"><button class="arrow-btn" type="submit" aria-label="Move 'Replace the hallway bulb' up"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 15.5v-11M5 9l5-4.5L15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><form method="post" action="#down"><button class="arrow-btn" type="submit" aria-label="Move 'Replace the hallway bulb' down"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M5 11l5 4.5 5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></div></details></div>
+    </li>
+    <li class="todo" id="todo-4">
+      <form method="post" action="#done"><button class="done-btn" type="submit" aria-label="Mark 'Pay council tax' done"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+      <div class="todo-body"><p class="todo-title">Pay council tax</p><p class="todo-meta">Due 15 Dec</p></div>
+      <div class="row-tools"><form method="post" action="#delete"><button class="icon-btn icon-btn-danger" type="submit" aria-label="Delete 'Pay council tax'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><a class="icon-btn" href="#edit" aria-label="Edit 'Pay council tax'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="reorder"><summary aria-label="Reorder 'Pay council tax'"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></summary><div class="reorder-arrows"><form method="post" action="#up"><button class="arrow-btn" type="submit" aria-label="Move 'Pay council tax' up"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 15.5v-11M5 9l5-4.5L15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><form method="post" action="#down"><button class="arrow-btn" type="submit" aria-label="Move 'Pay council tax' down"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M5 11l5 4.5 5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></div></details></div>
+    </li>
+    <li class="todo" id="todo-5">
+      <form method="post" action="#done"><button class="done-btn" type="submit" aria-label="Mark 'Call Mum about Sunday lunch' done"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+      <div class="todo-body"><p class="todo-title">Call Mum about Sunday lunch</p></div>
+      <div class="row-tools"><form method="post" action="#delete"><button class="icon-btn icon-btn-danger" type="submit" aria-label="Delete 'Call Mum about Sunday lunch'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><a class="icon-btn" href="#edit" aria-label="Edit 'Call Mum about Sunday lunch'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="reorder"><summary aria-label="Reorder 'Call Mum about Sunday lunch'"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></summary><div class="reorder-arrows"><form method="post" action="#up"><button class="arrow-btn" type="submit" aria-label="Move 'Call Mum about Sunday lunch' up"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 15.5v-11M5 9l5-4.5L15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><form method="post" action="#down"><button class="arrow-btn" type="submit" aria-label="Move 'Call Mum about Sunday lunch' down"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M5 11l5 4.5 5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></div></details></div>
+    </li>
+    <li class="todo" id="todo-6">
+      <form method="post" action="#done"><button class="done-btn" type="submit" aria-label="Mark 'Return the parcel to the post office' done"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+      <div class="todo-body"><p class="todo-title">Return the parcel to the post office</p><p class="todo-meta">Due today</p></div>
+      <div class="row-tools"><form method="post" action="#delete"><button class="icon-btn icon-btn-danger" type="submit" aria-label="Delete 'Return the parcel to the post office'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><a class="icon-btn" href="#edit" aria-label="Edit 'Return the parcel to the post office'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="reorder"><summary aria-label="Reorder 'Return the parcel to the post office'"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></summary><div class="reorder-arrows"><form method="post" action="#up"><button class="arrow-btn" type="submit" aria-label="Move 'Return the parcel to the post office' up"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 15.5v-11M5 9l5-4.5L15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><form method="post" action="#down"><button class="arrow-btn" type="submit" aria-label="Move 'Return the parcel to the post office' down"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M5 11l5 4.5 5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></div></details></div>
+    </li>
+    <li class="todo" id="todo-7">
+      <form method="post" action="#done"><button class="done-btn" type="submit" aria-label="Mark 'Sort out the drawer under the stairs: batteries, chargers, old keys and the takeaway menus nobody reads' done"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+      <div class="todo-body"><p class="todo-title">Sort out the drawer under the stairs: batteries, chargers, old keys and the takeaway menus nobody reads</p></div>
+      <div class="row-tools"><form method="post" action="#delete"><button class="icon-btn icon-btn-danger" type="submit" aria-label="Delete 'Sort out the drawer under the stairs: batteries, chargers, old keys and the takeaway menus nobody reads'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><a class="icon-btn" href="#edit" aria-label="Edit 'Sort out the drawer under the stairs: batteries, chargers, old keys and the takeaway menus nobody reads'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="reorder"><summary aria-label="Reorder 'Sort out the drawer under the stairs: batteries, chargers, old keys and the takeaway menus nobody reads'"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></summary><div class="reorder-arrows"><form method="post" action="#up"><button class="arrow-btn" type="submit" aria-label="Move 'Sort out the drawer under the stairs: batteries, chargers, old keys and the takeaway menus nobody reads' up"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 15.5v-11M5 9l5-4.5L15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><form method="post" action="#down"><button class="arrow-btn" type="submit" aria-label="Move 'Sort out the drawer under the stairs: batteries, chargers, old keys and the takeaway menus nobody reads' down"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M5 11l5 4.5 5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></div></details></div>
+    </li>
+    <li class="todo" id="todo-8">
+      <form method="post" action="#done"><button class="done-btn" type="submit" aria-label="Mark 'Descale the kettle' done"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+      <div class="todo-body"><p class="todo-title">Descale the kettle</p></div>
+      <div class="row-tools"><form method="post" action="#delete"><button class="icon-btn icon-btn-danger" type="submit" aria-label="Delete 'Descale the kettle'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><a class="icon-btn" href="#edit" aria-label="Edit 'Descale the kettle'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="reorder"><summary aria-label="Reorder 'Descale the kettle'"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></summary><div class="reorder-arrows"><form method="post" action="#up"><button class="arrow-btn" type="submit" aria-label="Move 'Descale the kettle' up"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 15.5v-11M5 9l5-4.5L15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></div></details></div>
+    </li>
+  </ol><span class="add-anchor" id="add"></span>
+  <div class="dock"><form class="add" method="post" action="#add"><label class="field-label" for="new-todo">New todo</label>
+    <div class="add-line"><input class="input" id="new-todo" name="title" type="text" maxlength="200" autocomplete="off"><span class="due-pill"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 8.5h13M7 3v3M13 3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><label class="vh" for="new-due">Due date</label><input class="input due-input" id="new-due" name="due" type="date"></span><button class="btn btn-primary" type="submit">Add</button></div>
+  </form></div>
+  <p class="completed-row"><a class="completed-link" href="list-states-1.html#s-completed"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Show 3 completed</span></a></p>
+  </div></main>
+</section>
+
+<template id="row-tpl"><li class="todo" id="todo-0">
+      <form method="post" action="#done"><button class="done-btn" type="submit" aria-label="Mark 'TITLE' done"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+      <div class="todo-body"><p class="todo-title">TITLE</p></div>
+      <div class="row-tools"><form method="post" action="#delete"><button class="icon-btn icon-btn-danger" type="submit" aria-label="Delete 'TITLE'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><a class="icon-btn" href="#edit" aria-label="Edit 'TITLE'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="reorder"><summary aria-label="Reorder 'TITLE'"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></summary><div class="reorder-arrows"><form method="post" action="#up"><button class="arrow-btn" type="submit" aria-label="Move 'TITLE' up"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 15.5v-11M5 9l5-4.5L15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></div></details></div>
+    </li></template>
+<script>
+/* Mockup only: imitates the page after each post's reload in state 1.
+   The real app reloads; nothing updates in place. */
+(function () {
+  var sec = document.getElementById('s-default');
+  var ol = sec.querySelector('ol.todos');
+  var form = sec.querySelector('form.add');
+  var input = document.getElementById('new-todo');
+  var due = document.getElementById('new-due');
+  var linkText = sec.querySelector('.completed-link span');
+  var meta = sec.querySelector('.band-meta');
+  var openN = 8, overdueN = 1, doneN = 3, undo = null, seq = 100;
+  var UNDO = "<svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M7.5 4.5 4 8l3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4.5 8h7a4.5 4.5 0 0 1 0 9H8.5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>", INFO = "<svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"14\" height=\"14\" rx=\"4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M10 9.2v4.3M10 6.6v.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>", ERR = "<svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 4.8v3.8M8 10.9v.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>";
+
+  function flash(text, withUndo, undone) {
+    var d = document.createElement('div');
+    d.className = 'flash';
+    d.setAttribute('role', 'status');
+    d.innerHTML = '<span class="flash-icon">' + (undone ? UNDO : INFO) + '</span><p class="flash-text"></p>' +
+      (withUndo ? '<form method="post" action="#undo"><button class="text-btn" type="submit">Undo</button></form>' : '');
+    d.querySelector('.flash-text').textContent = text;
+    return d;
+  }
+  function slot(f) { var li = document.createElement('li'); li.className = 'flash-slot'; li.setAttribute('role', 'none'); li.appendChild(f); return li; }
+  function settle() { sec.querySelectorAll('.todo.is-entering').forEach(function (n) { n.classList.remove('is-entering'); }); }
+  function clearFlash() { settle(); sec.querySelectorAll('.flash-slot, .flash-solo, .flash-top').forEach(function (n) { n.remove(); }); }
+  function closeMenus() { sec.querySelectorAll('details[open]').forEach(function (d) { d.open = false; }); }
+  function title(li) { return li.querySelector('.todo-title').textContent; }
+  function rows() { return [].slice.call(ol.querySelectorAll('li.todo')); }
+  function counts() {
+    meta.innerHTML = openN + ' open' + (overdueN ? ', <span class="od">' + overdueN + ' overdue</span>' : '');
+    linkText.textContent = 'Show ' + doneN + ' completed';
+  }
+  var UP = "<svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 15.5v-11M5 9l5-4.5L15 9\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", DOWN = "<svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 4.5v11M5 11l5 4.5 5-4.5\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+  function arrow(dir, t) {
+    var f = document.createElement('form');
+    f.method = 'post'; f.setAttribute('action', '#' + dir);
+    f.innerHTML = '<button class="arrow-btn" type="submit">' + (dir === 'up' ? UP : DOWN) + '</button>';
+    f.firstChild.setAttribute('aria-label', "Move '" + t + "' " + dir);
+    return f;
+  }
+  function fixMoves() {
+    var r = rows();
+    r.forEach(function (row, i) {
+      var box = row.querySelector('.reorder-arrows'), t = title(row);
+      var up = box.querySelector('form[action="#up"]'), dn = box.querySelector('form[action="#down"]');
+      if (i === 0 && up) up.remove();
+      if (i > 0 && !up) box.prepend(arrow('up', t));
+      if (i === r.length - 1 && dn) dn.remove();
+      if (i < r.length - 1 && !dn) box.append(arrow('down', t));
+    });
+  }
+  function land(el) { el.scrollIntoView({ block: 'center' }); }
+
+  function complete(li) {
+    clearFlash(); closeMenus();
+    var next = li.nextElementSibling, f = slot(flash('Done: ' + title(li), true));
+    ol.insertBefore(f, li); li.remove();
+    openN--; doneN++; if (li.querySelector('.overdue')) overdueN--;
+    undo = { li: li, before: next, od: !!li.querySelector('.overdue') };
+    counts(); fixMoves(); land(f);
+  }
+  function del(li) {
+    clearFlash(); closeMenus();
+    var next = li.nextElementSibling, f = slot(flash('Deleted: ' + title(li), true));
+    li.remove(); ol.insertBefore(f, ol.firstChild);
+    openN--; if (li.querySelector('.overdue')) overdueN--;
+    undo = { li: li, before: next, od: !!li.querySelector('.overdue'), deleted: true };
+    counts(); fixMoves(); land(f);
+  }
+  function restore() {
+    clearFlash(); closeMenus();
+    if (!undo) { var x = flash('This can no longer be undone.'); x.classList.add('flash-top'); sec.querySelector('main').prepend(x); land(x); return; }
+    var u = undo; undo = null;
+    u.li.classList.add('is-entering');
+    if (u.before && u.before.parentNode === ol) ol.insertBefore(u.li, u.before); else ol.appendChild(u.li);
+    openN++; if (!u.deleted) doneN--; if (u.od) overdueN++;
+    var f = slot(flash((u.deleted ? 'Restored: ' : 'Open again: ') + title(u.li), false, true));
+    ol.insertBefore(f, u.li);
+    counts(); fixMoves(); land(f);
+  }
+  function move(li, dir) {
+    clearFlash(); closeMenus(); undo = null;
+    var r = rows(), i = r.indexOf(li), other = r[dir === 'up' ? i - 1 : i + 1];
+    if (!other) return;
+    if (dir === 'up') ol.insertBefore(li, other); else ol.insertBefore(other, li);
+    var f = slot(flash('Moved: ' + title(li))); ol.insertBefore(f, li);
+    fixMoves(); li.querySelector('.reorder').open = true; land(f);
+  }
+  function setError(field, after, msg) {
+    var p = document.createElement('p');
+    p.className = 'field-error'; p.id = field.id + '-e';
+    p.innerHTML = ERR; p.appendChild(document.createTextNode(msg));
+    field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', p.id);
+    after.after(p);
+  }
+  function add() {
+    form.querySelectorAll('.field-error').forEach(function (n) { n.remove(); }); form.classList.toggle('has-due', !!due.value);
+    [input, due].forEach(function (f) { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
+    var t = input.value.normalize('NFC').trim(), d = due.value, bad = false;
+    if (/[\u0000-\u001f\u007f-\u009f]/.test(t)) { setError(input, form.querySelector('.add-line'), 'Remove line breaks and control characters.'); bad = true; }
+    else if (!t || [].slice.call(t).length > 200) { setError(input, form.querySelector('.add-line'), 'Enter 1\u2013200 characters.'); bad = true; }
+    var y = d ? Number(d.slice(0, 4)) : 0;
+    if (d && (y < 1900 || y > 9999)) { setError(due, form.querySelector('.add-line'), 'Enter a date between 1 Jan 1900 and 31 Dec 9999.'); bad = true; }
+    if (bad) { settle(); land(form); return; }
+    clearFlash(); closeMenus(); undo = null;
+    var li = document.getElementById('row-tpl').content.firstElementChild.cloneNode(true);
+    li.id = 'todo-' + (++seq);
+    li.querySelector('.todo-title').textContent = t;
+    li.querySelector('.done-btn').setAttribute('aria-label', "Mark '" + t + "' done");
+    li.querySelector('.reorder summary').setAttribute('aria-label', "Reorder '" + t + "'");
+    li.querySelector('.icon-btn-danger').setAttribute('aria-label', "Delete '" + t + "'");
+    li.querySelector('a.icon-btn').setAttribute('aria-label', "Edit '" + t + "'");
+    li.querySelectorAll('.arrow-btn').forEach(function (b) { b.parentNode.remove(); });
+    if (d) {
+      var m = document.createElement('p'), today = '2026-12-13';
+      var label = new Date(d + 'T12:00:00').toLocaleDateString('en-GB', d.slice(0, 4) === '2026' ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' });
+      m.className = 'todo-meta';
+      if (d === today) m.textContent = 'Due today';
+      else if (d < today) { m.className += ' overdue'; m.innerHTML = '<span>Due ' + label + '</span><span class="badge">Overdue<span class="vh">: the due date has passed in your timezone</span></span>'; overdueN++; }
+      else m.textContent = 'Due ' + label;
+      li.querySelector('.todo-body').appendChild(m);
+    }
+    li.classList.add('is-entering'); ol.appendChild(li); openN++;
+    var f = flash('Added: ' + t); f.classList.add('flash-solo');
+    form.before(f);
+    input.value = ''; due.value = ''; form.classList.remove('has-due');
+    counts(); fixMoves(); land(form); input.focus();
+  }
+
+  sec.addEventListener('submit', function (e) {
+    var f = e.target, a = f.getAttribute('action'), li = f.closest('li.todo');
+    if (a === '#signout') return;
+    e.preventDefault();
+    if (a === '#done' && li) complete(li);
+    else if (a === '#delete' && li) del(li);
+    else if (a === '#undo') restore();
+    else if ((a === '#up' || a === '#down') && li) move(li, a.slice(1));
+    else if (a === '#add') add();
+  });
+  /* Story setup: #state=done-water opens the page as it is right after ticking off "Water the plants". */
+  function fromHash() {
+    if (!/state=done-water/.test(location.hash)) return;
+    var b = sec.querySelector('button[aria-label="Mark \'Water the plants\' done"]');
+    if (b) complete(b.closest('li.todo'));
+  }
+  fromHash(); addEventListener('hashchange', fromHash);
+})();
+</script>
+</body>
+</html>

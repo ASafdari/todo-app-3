@@ -33,8 +33,8 @@ details.folded>summary{cursor:pointer;color:#167a3e}
 details{margin:6px 0}pre{white-space:pre-wrap;margin:0}pre.row{font-size:12px}
 #toast{margin-left:auto;color:#167a3e}
 </style></head><body>
-<nav><h4>Needs your decision</h4><a href="#open" data-nav="open">Left open by the checks and reviews<span class="state"></span></a><h4>Gate 1</h4><a href="#direction-a-sticky-board" data-nav="direction-a-sticky-board">Direction a-sticky-board<span class="state"></span></a><a href="#direction-b-quiet-column" data-nav="direction-b-quiet-column">Direction b-quiet-column<span class="state"></span></a><a href="#direction-c-chip-rail" data-nav="direction-c-chip-rail">Direction c-chip-rail<span class="state"></span></a><a href="#direction-notes" data-nav="direction-notes">Direction notes<span class="state"></span></a><a href="#references" data-nav="references">References<span class="state"></span></a><a href="#flows" data-nav="flows">Flows<span class="state"></span></a></nav>
-<main><header><b>Design review · direction and flows</b>
+<nav><h4>Needs your decision</h4><a href="#open" data-nav="open">Left open by the checks and reviews<span class="state"></span></a><h4>Foundation</h4><a href="#screen-components" data-nav="screen-components">components<span class="state"></span></a><a href="#map" data-nav="map">Screen map<span class="state"></span></a><h4>Screens</h4><a href="#screen-list-states-1" data-nav="screen-list-states-1">list-states-1<span class="state"></span></a><a href="#screen-list-states-2" data-nav="screen-list-states-2">list-states-2<span class="state"></span></a><a href="#screen-list-states-3" data-nav="screen-list-states-3">list-states-3<span class="state"></span></a><a href="#screen-list-states-4" data-nav="screen-list-states-4">list-states-4<span class="state"></span></a><a href="#screen-list-states-5" data-nav="screen-list-states-5">list-states-5<span class="state"></span></a><a href="#screen-list-states-6" data-nav="screen-list-states-6">list-states-6<span class="state"></span></a><a href="#screen-list" data-nav="screen-list">list<span class="state"></span></a><a href="#screen-shell" data-nav="screen-shell">shell<span class="state"></span></a><h4>Storyboards</h4><a href="#story-add-todo" data-nav="story-add-todo">add-todo<span class="state"></span></a><a href="#story-tick-off" data-nav="story-tick-off">tick-off<span class="state"></span></a><a href="#story-undo" data-nav="story-undo">undo<span class="state"></span></a><h4>Approved earlier</h4><a href="#flows" data-nav="flows">Flows<span class="state"></span></a><h4>Reviews</h4><a href="#reviews" data-nav="reviews">Latest verdicts<span class="state"></span></a></nav>
+<main><header><b>Design review · foundation</b>
 <button id="theme" aria-pressed="false" title="Show every screen below in light or dark mode">Theme: light</button>
 <button id="zoom" aria-pressed="false" title="Fit: the three widths scaled down to fit this window. 100%: their real pixel size; scroll sideways">Size: fit to window</button>
 <button id="copy" title="Copies your choices and comments as text to paste into Claude">Copy feedback</button><span id="toast"></span>
@@ -42,126 +42,21 @@ details{margin:6px 0}pre{white-space:pre-wrap;margin:0}pre.row{font-size:12px}
 unopened. <b>Theme</b> switches every screen below between light and dark. <b>Size</b> shows the 390, 768 and 1440 px
 versions scaled down to fit this window, or at their real size (scroll sideways). Your choices and comments are kept in this
 browser; <b>Copy feedback</b> puts them on the clipboard to paste into Claude.</p></header>
-<section id="open"><h2>Left open by the checks and reviews</h2><p class="ok">Nothing: no failed check, no job over budget, no reviewer asking for changes (no round yet, 0 verdicts).</p></section>
-<section id="direction-a-sticky-board"><h2>Direction a-sticky-board</h2><div class="frames" data-widths="390,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="directions/a-sticky-board.html" href="directions/a-sticky-board.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="directions/a-sticky-board.html" src="directions/a-sticky-board.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="directions/a-sticky-board.html" href="directions/a-sticky-board.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="directions/a-sticky-board.html" src="directions/a-sticky-board.html"></iframe></div></div></div><div class="fb" data-item="direction-a-sticky-board" data-title="Direction a-sticky-board" data-yes="approve" data-no="changes"><label><input type="radio" name="pick" value="Direction a-sticky-board"> choose this direction</label><label><input type="radio" name="d-direction-a-sticky-board" value="approve"> approve</label><label><input type="radio" name="d-direction-a-sticky-board" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
-<section id="direction-b-quiet-column"><h2>Direction b-quiet-column</h2><div class="frames" data-widths="390,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="directions/b-quiet-column.html" href="directions/b-quiet-column.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="directions/b-quiet-column.html" src="directions/b-quiet-column.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="directions/b-quiet-column.html" href="directions/b-quiet-column.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="directions/b-quiet-column.html" src="directions/b-quiet-column.html"></iframe></div></div></div><div class="fb" data-item="direction-b-quiet-column" data-title="Direction b-quiet-column" data-yes="approve" data-no="changes"><label><input type="radio" name="pick" value="Direction b-quiet-column"> choose this direction</label><label><input type="radio" name="d-direction-b-quiet-column" value="approve"> approve</label><label><input type="radio" name="d-direction-b-quiet-column" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
-<section id="direction-c-chip-rail"><h2>Direction c-chip-rail</h2><div class="frames" data-widths="390,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="directions/c-chip-rail.html" href="directions/c-chip-rail.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="directions/c-chip-rail.html" src="directions/c-chip-rail.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="directions/c-chip-rail.html" href="directions/c-chip-rail.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="directions/c-chip-rail.html" src="directions/c-chip-rail.html"></iframe></div></div></div><div class="fb" data-item="direction-c-chip-rail" data-title="Direction c-chip-rail" data-yes="approve" data-no="changes"><label><input type="radio" name="pick" value="Direction c-chip-rail"> choose this direction</label><label><input type="radio" name="d-direction-c-chip-rail" value="approve"> approve</label><label><input type="radio" name="d-direction-c-chip-rail" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
-<section id="direction-notes"><h2>Direction notes</h2><h5>Directions: Todo pilot</h5>
-<p>All three are anchored to the owner's one reference cluster (`references/</p>
-<p>dribble-1…5`, one Dribbble shot); the owner chose to vary it (2026-12-13).</p>
-<p>They share its white ground, black outlines and pastel-plus-lime colour, and</p>
-<p>differ in how the product is organised: the navigation model, where the add</p>
-<p>form sits, how row actions are reached, and which data leads. Bar for all:</p>
-<p><code>dribble-4.webp</code>, middle phone (see <code>references/sources.md</code>).</p>
-<p>Shared real content, the key screen: the List (todos) page for &quot;Home&quot;, with</p>
-<p>8 open todos, 1 overdue, 1 due today, 3 completed (collapsed); the user's</p>
-<p>lists are Home, Groceries, Work, Weekend in Porto and Books to read. Today is</p>
-<p>13 Dec 2026.</p>
-<h5>A · Sticky board</h5>
-<p>Rationale: the reference taken at its word. Lists are pastel sticky notes</p>
-<p>with black outlines, and the list page wears its note's colour.</p>
-<ul>
-<li>Principle: each list is a coloured note you pick up; the colour tells you where you are.</li>
-<li>Palette: Paper <code>#FFFFFF</code> (ground; dribble-4 canvas) · Ink <code>#000000</code> (text, 1.5 px outlines; dribble-2 card edges) · Lilac <code>#CBA6F7</code>, Mint <code>#A9F2A0</code>, Sky <code>#BDE3F8</code>, Peach <code>#FFD8A6</code> (one per list, cycling; dribble-3 cards) · Lime <code>#D4FF3F</code> (primary action and done fill; dribble-4 Confirm and active chip) · Alarm <code>#B3261E</code> (overdue text and badge outline; state colour, not from the reference)</li>
-<li>Type: Sofia Sans Extra Condensed 300 for display (list title 56/52 px phone, 72 px desktop; dribble-1 &quot;Your Notes&quot;), Urbanist 400/500/600 for everything else (16 px body, 14 px meta; dribble-3 card text). Scale 1.2 for UI steps; display is the only jump.</li>
-<li>Density and spacing: airy; rows 64 px min, 12 px gap between rows, 20 px page gutter on phone (dribble-4 middle phone's air).</li>
-<li>Shape language: outlined everything, 1.5 px black. Radii by hierarchy: note cards 24 px, rows 16 px, buttons 12 px, chips and badges pill. Soft long shadow only on the tilted notes (dribble-1).</li>
-<li>Layout idea: two pages, standard back navigation. Overview = a grid of tilted notes (2 columns phone, 4 at 1440), each with name, open count, overdue count. List page = full-bleed header band in the list's pastel with the display title, then open todos as outlined white rows, the add form at the end of the open group (where the new todo lands, AC-021), &quot;Show 3 completed&quot; below. Row actions (Edit, Delete, Move up, Move down) in a per-row &quot;More&quot; disclosure; list actions (Mark all done, Clear completed, Rename, Delete list) in one &quot;List actions&quot; disclosure in the band.</li>
-<li>Signature move: the list's note colour carries from the overview's tilted note into the list page's header band, so the list you opened is the colour you're in.</li>
-<li>Bar: equal dribble-4's middle phone in note craft (outline weight, radius, tilt no more than ±2°) and in its display-type confidence; the list page must keep its air with 8 real rows.</li>
-</ul>
-<h5>B · Quiet column</h5>
-<p>Rationale: the reference's palette and type held back for a tool you open</p>
-<p>twenty times a day. One column, no cards; colour only where it means something.</p>
-<ul>
-<li>Principle: the todos are the interface; colour marks a list and a state, never a container.</li>
-<li>Palette: Paper <code>#FFFFFF</code> · Ink <code>#000000</code> · Mist <code>#F5F0FC</code> (lilac-tinted second surface for the lists rail; from Lilac) · Lilac <code>#CBA6F7</code>, Mint <code>#A9F2A0</code>, Sky <code>#BDE3F8</code>, Peach <code>#FFD8A6</code> (list colour as a dot and the done ring fill; dribble-3) · Lime <code>#D4FF3F</code> (primary buttons only; dribble-4 Confirm) · Alarm <code>#B3261E</code> (overdue)</li>
-<li>Type: Urbanist only, 400/500/600/700 (dribble-3 card text), scale 1.2: 14 / 16 / 19 / 23 / 28 px; list title 28 px 700. The condensed display face is dropped on purpose: the column carries one voice.</li>
-<li>Density and spacing: medium; rows 56 px min, separated by space and a hairline, not boxes; 16 px gutter on phone.</li>
-<li>Shape language: almost no boxes. The done control is a 28 px outlined ring (inside a 44 px target); buttons 10 px radius with 1.5 px outline; badges pill.</li>
-<li>Layout idea: phone = overview page and list page, standard back link. 768 and up = two panes: a Mist rail with the lists (dot, name, open count, overdue count) on the left, the open list on the right, so switching lists is one tap. The add field leads the list, under the title (Google Tasks pattern); the open todos follow; &quot;Show 3 completed&quot; at the end. Tapping a todo's title opens Edit, which also holds Delete and Move; the done ring is the only control on the row besides the drag handle (desktop, JS).</li>
-<li>Signature move: the done ring fills with the list's own pastel and a black tick, so ticking off in Groceries is mint and in Home is lilac.</li>
-<li>Bar: equal dribble-4's whitespace and type crispness in a denser, cardless column; at 1440 the rail must read as calmly as the phone.</li>
-</ul>
-<h5>C · Chip rail</h5>
-<p>Rationale: the reference's hashtag chips become the navigation: every list is</p>
-<p>a chip, one tap apart, in black outline with lime for what's active.</p>
-<ul>
-<li>Principle: black line on white; lime means &quot;this one&quot;, &quot;now&quot;, or &quot;done&quot;.</li>
-<li>Palette: Paper <code>#FFFFFF</code> · Ink <code>#000000</code> (2 px outlines; dribble-4 chips and + button) · Lime <code>#D4FF3F</code> (active chip, done fill, primary button; dribble-4) · Smoke <code>#F1F1F1</code> (filled chip ground for inactive counts; dribble-4 &quot;Personal&quot; select) · Peach <code>#FFD8A6</code> (due-date chip; dribble-3) · Alarm <code>#B3261E</code> (overdue)</li>
-<li>Type: Sofia Sans for text 400/500/700 (16 px body), Sofia Sans Extra Condensed 600 for the list title and chip labels (40 px title, 18 px chips); one superfamily, two widths (dribble-1's condensed display + a plainer grotesk than A's round face).</li>
-<li>Density and spacing: compact rows (52 px min, 44 px targets), 8 px gaps; chips 40 px tall.</li>
-<li>Shape language: thick 2 px outlines, pill chips, 12 px row radius, square-cornered 12 px &quot;+&quot; and Add buttons (dribble-4 &quot;+&quot;). No shadows.</li>
-<li>Layout idea: list page leads (the overview stays, but most visits switch lists from the rail). Top: header, then a horizontally scrolling rail of list chips with open counts (active list in Lime; overdue as a small Alarm count), then the list title with a &quot;List actions&quot; disclosure, the open todos, &quot;Show 3 completed&quot;. The add form is a sticky bar at the bottom of the viewport on phone (CSS only, works without JS), inline at the top of the column at 1440. Row actions in a per-row &quot;More&quot; disclosure. At 1440 the rail wraps into rows above a 720 px column.</li>
-<li>Signature move: the lime chip rail: lists as hashtag-style chips with their open counts; the active one is filled lime, and a done todo's control fills with the same lime.</li>
-<li>Bar: equal dribble-4's chip row (outline weight, pill shape, lime fill on the active chip) and its &quot;+&quot; button, while every todo row stays a standard, readable row.</li>
-<li>AI-default check: white with lime, not dark with lime (default 2); its dark mode must not become near-black with acid green, so dark keeps lime for the active chip only and uses an ink-plum ground. Flagged for step 8.</li>
-</ul>
-<h5>AI-default review (frontend-design)</h5>
-<ul>
-<li>A risked the SaaS-card kit (identical rounded cards, one radius, grey</li>
-</ul>
-<p>  shadow): notes are the only cards; radii step by hierarchy; rows are</p>
-<p>  outlined, not shadowed; tilt and per-list colour make notes distinct.</p>
-<ul>
-<li>B risked &quot;grey screen with one accent&quot;: the rail takes a committed lilac</li>
-</ul>
-<p>  Mist and every list owns a pastel that the done ring carries.</p>
-<ul>
-<li>C risked default 2 (dark + acid green) in dark mode: noted above.</li>
-<li>None uses all-caps labels, eyebrow labels, middle-dot meta strings, mono</li>
-</ul>
-<p>  labels or &quot;→&quot; links; the due date and overdue badge are plain words.</p></section>
-<section id="references"><h2>References</h2><details><summary>5 references and sources.md</summary><div class="refs"><figure><img loading="lazy" src="references/dribble-1.webp"><figcaption>dribble-1.webp</figcaption></figure><figure><img loading="lazy" src="references/dribble-2.webp"><figcaption>dribble-2.webp</figcaption></figure><figure><img loading="lazy" src="references/dribble-3.webp"><figcaption>dribble-3.webp</figcaption></figure><figure><img loading="lazy" src="references/dribble-4.webp"><figcaption>dribble-4.webp</figcaption></figure><figure><video controls muted loop src="references/dribble-5.mp4"></video><figcaption>dribble-5.mp4</figcaption></figure></div><h5>References</h5>
-<p>Media files in this folder are gitignored (third-party work in a public repo);</p>
-<p>only this file is committed. Borrow structure, rhythm, density, type scale and</p>
-<p>motion timing. Never copy branding, copy, illustrations or code.</p>
-<pre class="row">| File | URL | What it's for | Mine / gathered |</pre>
-<pre class="row">|---|---|---|---|</pre>
-<pre class="row">| dribble-1.webp, dribble-2.webp, dribble-3.webp, dribble-4.webp, dribble-5.mp4 | https://dribbble.com/shots/20940062-Task-app-design-mobile-app | Colour, type, density, card shape and motion (owner: &quot;very playful and nice to look at&quot;) | mine |</pre>
-<h5>What the owner's references contribute (read 2026-12-13)</h5>
-<ul>
-<li><b>dribble-1/3/4 (stills):</b> white canvas, lots of air. Display type is a tall,</li>
-</ul>
-<p>  condensed light grotesk (&quot;Your Notes&quot;); body text is a round geometric sans.</p>
-<p>  Cards come in four pastels (lilac ~#C9A8F7, mint ~#A8F59C, sky ~#BEE4F8,</p>
-<p>  peach ~#FFD9A3), each with a 1 px black outline, ~24 px radius, a soft drop</p>
-<p>  shadow, a slight tilt and some overlap. The accent is acid lime (~#D6FF4D)</p>
-<p>  on the active filter chip and the primary button; secondary chips and the</p>
-<p>  &quot;+&quot; button are black-outlined pills or squares. Small line icons sit at the</p>
-<p>  bottom of each card. The detail screen is one outlined panel, with Cancel as</p>
-<p>  a text button and Confirm as a full lime block.</p>
-<ul>
-<li><b>dribble-2:</b> a close-up of the card treatment: outline weight, title/date/</li>
-</ul>
-<p>  body hierarchy, the date in muted grey.</p>
-<ul>
-<li><b>dribble-5.mp4 (frames/dribble-5):</b> cards fade and stagger in (burst 2,</li>
-</ul>
-<p>  ~470 ms); a chip selection snaps (~270–330 ms); a horizontal card carousel</p>
-<p>  per tag group slides (~730–800 ms); the detail panel fades in (burst 12,</p>
-<p>  ~1.5 s including the device-mockup choreography, which is presentation, not UI).</p>
-<ul>
-<li><b>Clusters:</b> all five come from one shot and form one visual cluster.</li>
-</ul>
-<h5>Gathered (interaction only)</h5>
-<pre class="row">| File | URL | What it's for | Mine / gathered |</pre>
-<pre class="row">|---|---|---|---|</pre>
-<pre class="row">| (none saved) | https://todoist.com | Real product doing the job: quick-add with an optional, secondary date; Undo toast after completing. Inspo holds only its marketing page; interaction from public product behaviour | gathered |</pre>
-<pre class="row">| (none saved) | https://www.apple.com/ios/reminders/ (app) | Real product: a large circle leading each row, lists as rows with counts, &quot;Show Completed&quot; | gathered |</pre>
-<pre class="row">| (none saved) | https://tasks.google.com (app) | Real product: a collapsed &quot;Completed (N)&quot; section, snackbar Undo, an add row in the list | gathered |</pre>
-<h5>The bar</h5>
-<ul>
-<li>Lists overview and List (todos), the key screens: <b>dribble-4.webp</b>, middle</li>
-</ul>
-<p>  phone. The directions must match its whitespace, its display-type</p>
-<p>  confidence and the craft of its outlined-card edges, while showing real</p>
-<p>  todos (title, due date, done control) instead of note excerpts.</p>
-<ul>
-<li>Confirmation screens: <b>dribble-4.webp</b>, right phone (one outlined panel,</li>
-</ul>
-<p>  Cancel as text, Confirm as a full-width block).</p></details></section>
-<section id="flows"><h2>Flows</h2><div class="job"><h3>Tick off a todo</h3><ul>
+<section id="open"><h2>Left open by the checks and reviews</h2><ul><li><a href="#reviews">foundation</a>: judge round 4 says <b>changes required</b></li><li><a href="#reviews">foundation</a>: motion round 1 says <b>changes required</b></li><li><a href="#reviews">foundation</a>: ux round 4 says <b>changes required</b></li><li><a href="#story-undo">undo</a>: 1 simulated steps</li></ul></section>
+<section id="screen-components"><h2>components</h2><p class="meta">checks: ok · detect: ok</p><div class="frames" data-widths="390,768,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="components.html" href="components.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="components.html" src="components.html"></iframe></div></div><div class="frame" data-w="768"><div class="label">768px <a target="_blank" data-src="components.html" href="components.html">open</a></div><div class="clip"><iframe loading="lazy" width="768" height="1000" data-src="components.html" src="components.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="components.html" href="components.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="components.html" src="components.html"></iframe></div></div></div><div class="fb" data-item="screen-components" data-title="components" data-yes="approve" data-no="changes"><label><input type="radio" name="d-screen-components" value="approve"> approve</label><label><input type="radio" name="d-screen-components" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="screen-list-states-1"><h2>list-states-1</h2><p class="meta">checks: ok · detect: ok</p><div class="frames" data-widths="390,768,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="screens/list-states-1.html" href="screens/list-states-1.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="screens/list-states-1.html" src="screens/list-states-1.html"></iframe></div></div><div class="frame" data-w="768"><div class="label">768px <a target="_blank" data-src="screens/list-states-1.html" href="screens/list-states-1.html">open</a></div><div class="clip"><iframe loading="lazy" width="768" height="1000" data-src="screens/list-states-1.html" src="screens/list-states-1.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="screens/list-states-1.html" href="screens/list-states-1.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="screens/list-states-1.html" src="screens/list-states-1.html"></iframe></div></div></div><div class="fb" data-item="screen-list-states-1" data-title="list-states-1" data-yes="approve" data-no="changes"><label><input type="radio" name="d-screen-list-states-1" value="approve"> approve</label><label><input type="radio" name="d-screen-list-states-1" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="screen-list-states-2"><h2>list-states-2</h2><p class="meta">checks: ok · detect: ok</p><div class="frames" data-widths="390,768,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="screens/list-states-2.html" href="screens/list-states-2.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="screens/list-states-2.html" src="screens/list-states-2.html"></iframe></div></div><div class="frame" data-w="768"><div class="label">768px <a target="_blank" data-src="screens/list-states-2.html" href="screens/list-states-2.html">open</a></div><div class="clip"><iframe loading="lazy" width="768" height="1000" data-src="screens/list-states-2.html" src="screens/list-states-2.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="screens/list-states-2.html" href="screens/list-states-2.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="screens/list-states-2.html" src="screens/list-states-2.html"></iframe></div></div></div><div class="fb" data-item="screen-list-states-2" data-title="list-states-2" data-yes="approve" data-no="changes"><label><input type="radio" name="d-screen-list-states-2" value="approve"> approve</label><label><input type="radio" name="d-screen-list-states-2" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="screen-list-states-3"><h2>list-states-3</h2><p class="meta">checks: ok · detect: ok</p><div class="frames" data-widths="390,768,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="screens/list-states-3.html" href="screens/list-states-3.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="screens/list-states-3.html" src="screens/list-states-3.html"></iframe></div></div><div class="frame" data-w="768"><div class="label">768px <a target="_blank" data-src="screens/list-states-3.html" href="screens/list-states-3.html">open</a></div><div class="clip"><iframe loading="lazy" width="768" height="1000" data-src="screens/list-states-3.html" src="screens/list-states-3.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="screens/list-states-3.html" href="screens/list-states-3.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="screens/list-states-3.html" src="screens/list-states-3.html"></iframe></div></div></div><div class="fb" data-item="screen-list-states-3" data-title="list-states-3" data-yes="approve" data-no="changes"><label><input type="radio" name="d-screen-list-states-3" value="approve"> approve</label><label><input type="radio" name="d-screen-list-states-3" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="screen-list-states-4"><h2>list-states-4</h2><p class="meta">checks: ok · detect: ok</p><div class="frames" data-widths="390,768,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="screens/list-states-4.html" href="screens/list-states-4.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="screens/list-states-4.html" src="screens/list-states-4.html"></iframe></div></div><div class="frame" data-w="768"><div class="label">768px <a target="_blank" data-src="screens/list-states-4.html" href="screens/list-states-4.html">open</a></div><div class="clip"><iframe loading="lazy" width="768" height="1000" data-src="screens/list-states-4.html" src="screens/list-states-4.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="screens/list-states-4.html" href="screens/list-states-4.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="screens/list-states-4.html" src="screens/list-states-4.html"></iframe></div></div></div><div class="fb" data-item="screen-list-states-4" data-title="list-states-4" data-yes="approve" data-no="changes"><label><input type="radio" name="d-screen-list-states-4" value="approve"> approve</label><label><input type="radio" name="d-screen-list-states-4" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="screen-list-states-5"><h2>list-states-5</h2><p class="meta">checks: ok · detect: ok</p><div class="frames" data-widths="390,768,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="screens/list-states-5.html" href="screens/list-states-5.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="screens/list-states-5.html" src="screens/list-states-5.html"></iframe></div></div><div class="frame" data-w="768"><div class="label">768px <a target="_blank" data-src="screens/list-states-5.html" href="screens/list-states-5.html">open</a></div><div class="clip"><iframe loading="lazy" width="768" height="1000" data-src="screens/list-states-5.html" src="screens/list-states-5.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="screens/list-states-5.html" href="screens/list-states-5.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="screens/list-states-5.html" src="screens/list-states-5.html"></iframe></div></div></div><div class="fb" data-item="screen-list-states-5" data-title="list-states-5" data-yes="approve" data-no="changes"><label><input type="radio" name="d-screen-list-states-5" value="approve"> approve</label><label><input type="radio" name="d-screen-list-states-5" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="screen-list-states-6"><h2>list-states-6</h2><p class="meta">checks: ok · detect: ok</p><div class="frames" data-widths="390,768,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="screens/list-states-6.html" href="screens/list-states-6.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="screens/list-states-6.html" src="screens/list-states-6.html"></iframe></div></div><div class="frame" data-w="768"><div class="label">768px <a target="_blank" data-src="screens/list-states-6.html" href="screens/list-states-6.html">open</a></div><div class="clip"><iframe loading="lazy" width="768" height="1000" data-src="screens/list-states-6.html" src="screens/list-states-6.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="screens/list-states-6.html" href="screens/list-states-6.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="screens/list-states-6.html" src="screens/list-states-6.html"></iframe></div></div></div><div class="fb" data-item="screen-list-states-6" data-title="list-states-6" data-yes="approve" data-no="changes"><label><input type="radio" name="d-screen-list-states-6" value="approve"> approve</label><label><input type="radio" name="d-screen-list-states-6" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="screen-list"><h2>list</h2><p class="meta">checks: ok · detect: ok</p><div class="frames" data-widths="390,768,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="screens/list.html" href="screens/list.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="screens/list.html" src="screens/list.html"></iframe></div></div><div class="frame" data-w="768"><div class="label">768px <a target="_blank" data-src="screens/list.html" href="screens/list.html">open</a></div><div class="clip"><iframe loading="lazy" width="768" height="1000" data-src="screens/list.html" src="screens/list.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="screens/list.html" href="screens/list.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="screens/list.html" src="screens/list.html"></iframe></div></div></div><div class="fb" data-item="screen-list" data-title="list" data-yes="approve" data-no="changes"><label><input type="radio" name="d-screen-list" value="approve"> approve</label><label><input type="radio" name="d-screen-list" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="screen-shell"><h2>shell</h2><p class="meta">checks: ok · detect: ok</p><div class="frames" data-widths="390,768,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="screens/shell.html" href="screens/shell.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="screens/shell.html" src="screens/shell.html"></iframe></div></div><div class="frame" data-w="768"><div class="label">768px <a target="_blank" data-src="screens/shell.html" href="screens/shell.html">open</a></div><div class="clip"><iframe loading="lazy" width="768" height="1000" data-src="screens/shell.html" src="screens/shell.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="screens/shell.html" href="screens/shell.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="screens/shell.html" src="screens/shell.html"></iframe></div></div></div><div class="fb" data-item="screen-shell" data-title="shell" data-yes="approve" data-no="changes"><label><input type="radio" name="d-screen-shell" value="approve"> approve</label><label><input type="radio" name="d-screen-shell" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="story-add-todo"><h2>add-todo</h2><h5>Planned in flows.md: Add a todo</h5><ol class="strip"><li><span class="n">1</span><b>Taps the add field on the list page (pinned to the bottom of the viewport on phone and tablet, at the end of the open group from 1024 px)</b><span class="in">1 tap</span><span class="st">Field focused, keyboard up; the date pill is shown</span></li><li><span class="n">2</span><b>Types the title</b><span class="in">1 field</span><span class="st">Title typed</span></li><li><span class="n">3</span><b>Presses Enter or Add</b><span class="in">1 tap</span><span class="st">Page reloads at <code>#add</code>; the new todo is the last open one, just above the form, flash &quot;Added: &lt;title&gt;&quot; above the form, field empty and ready for the next</span></li><li><span class="n">4</span><b>(Only with a due date) taps the date pill (beside the field from 480 px; on phone it shows under the field while the add form has focus) and picks a date before step 3</b><span class="in">2 inputs</span><span class="st">Platform date picker opens; the picked date shows in the pill</span></li></ol><h5>As built</h5><p class="meta">3 inputs / budget 3</p><p class="meta"> <a target="_blank" href="screens/list.html">try it</a></p><div class="steps"><figure><img loading="lazy" src="shots/final/stories/add-todo/00-tap-new-todo.png"><figcaption>tap-new-todo · 1 input</figcaption></figure><figure><img loading="lazy" src="shots/final/stories/add-todo/01-type-title.png"><figcaption>type-title · 1 input</figcaption></figure><figure><img loading="lazy" src="shots/final/stories/add-todo/02-press-enter.png"><figcaption>press-enter · 1 input</figcaption></figure></div><div class="fb" data-item="story-add-todo" data-title="add-todo" data-yes="approve" data-no="changes"><label><input type="radio" name="d-story-add-todo" value="approve"> approve</label><label><input type="radio" name="d-story-add-todo" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="story-tick-off"><h2>tick-off</h2><h5>Planned in flows.md: Tick off a todo</h5><ol class="strip"><li><span class="n">1</span><b>Taps a list on the overview</b><span class="in">1 tap</span><span class="st">List page with open todos in manual order, completed collapsed</span></li><li><span class="n">2</span><b>Taps the done control on a todo's row</b><span class="in">1 tap</span><span class="st">Page reloads at that todo's position; the todo has left the open group, &quot;Show N completed&quot; counts it, flash &quot;Done: &lt;title&gt;&quot; with Undo above where it was</span></li></ol><h5>As built</h5><p class="meta">1 inputs / budget 1</p><p class="meta"> <a target="_blank" href="screens/list.html">try it</a></p><div class="steps"><figure><img loading="lazy" src="shots/final/stories/tick-off/00-tick-water-the-plants.png"><figcaption>tick-water-the-plants · 1 input</figcaption></figure></div><div class="fb" data-item="story-tick-off" data-title="tick-off" data-yes="approve" data-no="changes"><label><input type="radio" name="d-story-tick-off" value="approve"> approve</label><label><input type="radio" name="d-story-tick-off" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="story-undo"><h2>undo</h2><h5>Planned in flows.md: Undo a mistake</h5><ol class="strip"><li><span class="n">1</span><b>Taps Undo in the flash</b><span class="in">1 tap</span><span class="st">List reloads at the todo, back in its old position; flash &quot;Open again: &lt;title&gt;&quot; after a tick-off, &quot;Restored: &lt;title&gt;&quot; after a delete</span></li></ol><h5>As built</h5><p class="meta">1 inputs / budget 1 · simulated: setup-after-ticking-water-the-plants</p><p class="meta"> <a target="_blank" href="screens/list.html">try it</a></p><div class="steps"><figure><img loading="lazy" src="shots/final/stories/undo/00-setup-after-ticking-water-the-plants.png"><figcaption>setup-after-ticking-water-the-plants · 0 inputs</figcaption></figure><figure><img loading="lazy" src="shots/final/stories/undo/01-tap-undo.png"><figcaption>tap-undo · 1 input</figcaption></figure></div><div class="fb" data-item="story-undo" data-title="undo" data-yes="approve" data-no="changes"><label><input type="radio" name="d-story-undo" value="approve"> approve</label><label><input type="radio" name="d-story-undo" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="map"><h2>Screen map</h2><table><tr><th>Screen</th><th>File</th><th>States</th><th>AC / QS ids</th><th>Jobs</th><th>Slice</th><th>Design</th></tr><tr><td>App shell (header)</td><td><code>screens/shell.html</code></td><td>signed in with display name; username only (first two characters as initials); long name</td><td>AC-004, AC-005, R8</td><td>all</td><td>0</td><td>shell</td></tr><tr><td>Lists overview</td><td><code>screens/overview.html</code></td><td>default (lists with open and overdue counts); empty, first run (AC-002); flash &quot;List created: &lt;name&gt;&quot; above the new list; flash &quot;List deleted: &lt;name&gt;&quot;; create error (R1 messages); 50-list limit, form disabled with &quot;You can have at most 50 lists.&quot;; save failed &quot;Couldn't save. Try again.&quot; with input kept (R7); stale lists order (R6 message); &quot;That item no longer exists.&quot; flash; move up/down (none on the first and last); drag handle (JS); submit in flight</td><td>AC-010–013, AC-040, AC-041, AC-028, R2, R5, R6, R7</td><td>Check my lists; Create a list; Reorder lists</td><td></td><td>-</td></tr><tr><td>List (todos)</td><td><code>screens/list.html</code> (default) + <code>screens/list-states-*.html</code></td><td>default (open todos with due dates and overdue badges, &quot;Show N completed&quot;); completed shown (<code>?showDone=1</code>, &quot;Completed&quot; group, &quot;Hide N completed&quot;); empty list; all done (message in the open area); flash with Undo after delete or complete; Undo expired &quot;This can no longer be undone.&quot;; Undo refused at 500 (AC-022 message); create error (R1, AC-023 date message); 500-todo limit, form disabled; stale version on a toggle, move or delete (R6 message); &quot;That item no longer exists.&quot;; save failed with input kept (R7); Mark all done hidden with no open todos; Clear completed hidden with no done todos; move up/down per group; drag (JS); submit in flight</td><td>AC-020–029, AC-031, AC-033, AC-040, AC-041, AC-050, R5, R6, R7</td><td>Add a todo; Tick off a todo; Undo a mistake; Reorder todos; Show completed</td><td>0</td><td>reference · approved 2026-12-17</td></tr><tr><td>Edit todo</td><td><code>screens/edit-todo.html</code></td><td>default (title and due date); R1 error; AC-023 date error; stale version with &quot;Current value: …&quot; beside each field; save failed (R7); clearing the due date</td><td>AC-023, AC-024, R2, R6, R7</td><td>Fix a todo</td><td></td><td>-</td></tr><tr><td>Rename list</td><td><code>screens/rename-list.html</code></td><td>default; R1 error; stale version with &quot;Current value: …&quot;; save failed (R7); flash on the list &quot;List renamed to &lt;name&gt;&quot;</td><td>AC-013, AC-014, R6, R7</td><td>Rename a list</td><td></td><td>-</td></tr><tr><td>Confirm delete list</td><td><code>screens/confirm-delete-list.html</code></td><td>default (name, &quot;N todos will be deleted&quot;); N = 0; stale &quot;This list changed. Review and confirm again.&quot; with the new N; in flight (Confirm and Cancel disabled)</td><td>AC-015, AC-028</td><td>Delete a list</td><td></td><td>-</td></tr><tr><td>Confirm mark all done</td><td><code>screens/confirm-mark-done.html</code></td><td>default (&quot;Mark N todos as done?&quot;); stale with the new N; in flight</td><td>AC-030, AC-028</td><td>Finish a whole list</td><td></td><td>-</td></tr><tr><td>Confirm clear completed</td><td><code>screens/confirm-clear.html</code></td><td>default (&quot;Delete N completed todos from '&lt;list&gt;'?&quot;); stale with the new N; in flight</td><td>AC-032, AC-028</td><td>Clear completed todos</td><td></td><td>-</td></tr><tr><td>Settings</td><td><code>screens/settings.html</code></td><td>default (timezone select, hint on when overdue badges change, &quot;Back to lists&quot;); &quot;Use &lt;zone&gt;&quot; button (JS; hidden when it equals the saved zone); invalid timezone &quot;Choose a timezone from the list.&quot;; stale settings version; save failed (R7); flash after save</td><td>AC-060, AC-061, AC-004, R6, R7</td><td>Set my timezone</td><td></td><td>-</td></tr><tr><td>Confirm delete my data</td><td><code>screens/confirm-delete-data.html</code></td><td>default (lists what will be removed: all lists, todos and settings); in flight (Confirm and Cancel disabled)</td><td>AC-062, AC-028</td><td>Delete my data</td><td></td><td>-</td></tr><tr><td>Signed out</td><td><code>screens/signed-out.html</code></td><td>default; &quot;You may still be signed in to Keycloak.&quot; with &quot;Try signing out again&quot;; &quot;Your data was deleted.&quot;</td><td>AC-005, AC-062, R8</td><td>Sign out</td><td></td><td>-</td></tr><tr><td>Error page</td><td><code>screens/error.html</code></td><td>save failed for an action without user input: names the action and the item, link back, &quot;Try again&quot; (re-posts), &quot;Reference: &lt;trace id&gt;&quot;; long item name</td><td>R7, AC-063</td><td>(any action that fails)</td><td></td><td>-</td></tr><tr><td>Not found</td><td><code>screens/not-found.html</code></td><td>404, the same for a missing id and another user's id</td><td>R3, AC-070, QS-003</td><td>(any)</td><td></td><td>-</td></tr></table><div class="fb" data-item="map" data-title="Screen map" data-yes="approve" data-no="changes"><label><input type="radio" name="d-map" value="approve"> approve</label><label><input type="radio" name="d-map" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="flows"><h2>Flows</h2><details><summary>17 jobs, approved at gate 1</summary><div class="job"><h3>Tick off a todo</h3><ul>
 <li>Who, device, frequency: user · phone · many times a day</li>
 <li>Data: minimum 1 open todo, typical 5–20 open, maximum 500 in a list</li>
 <li>Budget: 2 inputs from the overview, 1 when already on the list · frequent</li>
@@ -185,7 +80,7 @@ browser; <b>Copy feedback</b> puts them on the clipboard to paste into Claude.</
 <ul>
 <li>Error path: R1 or AC-023 error → the form re-renders with the input kept and the message beside the field; 500 todos → the form is disabled with &quot;A list can hold at most 500 todos.&quot; before typing; save failed → form re-rendered with input and &quot;Couldn't save. Try again.&quot;</li>
 <li>Undo or cancel: delete the new todo (with Undo); before submit, clear the field</li>
-</ul><ol class="strip"><li><span class="n">1</span><b>Taps the add field on the list page</b><span class="in">1 tap</span><span class="st">Field focused, keyboard up; the optional due date stays folded</span></li><li><span class="n">2</span><b>Types the title</b><span class="in">1 field</span><span class="st">Title typed</span></li><li><span class="n">3</span><b>Presses Enter or Add</b><span class="in">1 tap</span><span class="st">Page reloads at <code>#add</code>; the new todo is the last open one, flash &quot;Todo added&quot; above the form, field empty and ready for the next</span></li><li><span class="n">4</span><b>(Only with a due date) opens &quot;Due date&quot; and picks a date before step 3</b><span class="in">2 inputs</span><span class="st">Date set in the form</span></li></ol></div><div class="job"><h3>Check my lists</h3><ul>
+</ul><ol class="strip"><li><span class="n">1</span><b>Taps the add field on the list page (pinned to the bottom of the viewport on phone and tablet, at the end of the open group from 1024 px)</b><span class="in">1 tap</span><span class="st">Field focused, keyboard up; the date pill is shown</span></li><li><span class="n">2</span><b>Types the title</b><span class="in">1 field</span><span class="st">Title typed</span></li><li><span class="n">3</span><b>Presses Enter or Add</b><span class="in">1 tap</span><span class="st">Page reloads at <code>#add</code>; the new todo is the last open one, just above the form, flash &quot;Added: &lt;title&gt;&quot; above the form, field empty and ready for the next</span></li><li><span class="n">4</span><b>(Only with a due date) taps the date pill (beside the field from 480 px; on phone it shows under the field while the add form has focus) and picks a date before step 3</b><span class="in">2 inputs</span><span class="st">Platform date picker opens; the picked date shows in the pill</span></li></ol></div><div class="job"><h3>Check my lists</h3><ul>
 <li>Who, device, frequency: user · phone · many times a day (it is the landing page)</li>
 <li>Data: minimum 0 lists (first run), typical 3–8, maximum 50; open count 0–500 per list, overdue count shown only above 0</li>
 <li>Budget: 0 inputs (sign-in lands here) · frequent</li>
@@ -212,7 +107,7 @@ browser; <b>Copy feedback</b> puts them on the clipboard to paste into Claude.</
 </ul><ol class="strip"><li><span class="n">1</span><b>Taps the new-list field on the overview</b><span class="in">1 tap</span><span class="st">Field focused (on first run it is the empty state's one action)</span></li><li><span class="n">2</span><b>Types the name</b><span class="in">1 field</span><span class="st">Name typed</span></li><li><span class="n">3</span><b>Presses Enter or Create</b><span class="in">1 tap</span><span class="st">Overview reloads at the new list, last in the order, flash &quot;List created: &lt;name&gt;&quot; above it</span></li></ol></div><div class="job"><h3>Fix a todo</h3><ul>
 <li>Who, device, frequency: user · phone or desktop · weekly</li>
 <li>Data: title up to 200 code points; due date set, changed or cleared</li>
-<li>Budget: 4 inputs (open edit, change one field, Save) · rare</li>
+<li>Budget: 3 inputs (Edit, change one field, Save) · rare</li>
 <li>Bulk path: n/a</li>
 <li>Screens: List (todos), Edit todo</li>
 <li>Story: none (rare)</li>
@@ -221,10 +116,10 @@ browser; <b>Copy feedback</b> puts them on the clipboard to paste into Claude.</
 <ul>
 <li>Error path: R1 or AC-023 error → re-rendered with input kept; stale → R6 message with &quot;Current value: …&quot; beside each field, Save again uses the new version</li>
 <li>Undo or cancel: Cancel returns to the list unchanged; after saving, edit again</li>
-</ul><ol class="strip"><li><span class="n">1</span><b>Taps Edit on the todo (or its title)</b><span class="in">1 tap</span><span class="st">Edit todo page with title and due date filled in</span></li><li><span class="n">2</span><b>Changes the title or the date (or clears the date)</b><span class="in">1–2 fields</span><span class="st">Values changed</span></li><li><span class="n">3</span><b>Taps Save</b><span class="in">1 tap</span><span class="st">Back on the list at the todo, flash &quot;Todo updated&quot; above it, overdue badge re-evaluated</span></li></ol></div><div class="job"><h3>Delete a todo</h3><ul>
+</ul><ol class="strip"><li><span class="n">1</span><b>Taps Edit on the todo's row</b><span class="in">1 tap</span><span class="st">Edit todo page with title and due date filled in</span></li><li><span class="n">2</span><b>Changes the title or the date (or clears the date)</b><span class="in">1–2 fields</span><span class="st">Values changed</span></li><li><span class="n">3</span><b>Taps Save</b><span class="in">1 tap</span><span class="st">Back on the list at the todo, flash &quot;Todo updated&quot; above it, overdue badge re-evaluated</span></li></ol></div><div class="job"><h3>Delete a todo</h3><ul>
 <li>Who, device, frequency: user · phone · weekly</li>
 <li>Data: one todo at a time</li>
-<li>Budget: 1 input on the list (2 if Delete sits behind the edit page or a row menu) · rare</li>
+<li>Budget: 1 input (Delete on the row) · rare</li>
 <li>Bulk path: Clear completed (its own job) for done todos</li>
 <li>Screens: List (todos)</li>
 <li>Story: none (rare)</li>
@@ -233,7 +128,7 @@ browser; <b>Copy feedback</b> puts them on the clipboard to paste into Claude.</
 <ul>
 <li>Error path: stale → R6 message; already gone → &quot;That item no longer exists.&quot;</li>
 <li>Undo or cancel: Undo in the flash until any other action or page load (AC-029); no confirmation step</li>
-</ul><ol class="strip"><li><span class="n">1</span><b>Taps Delete on the todo</b><span class="in">1 tap</span><span class="st">List reloads at the top of the group, the todo is gone, flash &quot;Todo deleted&quot; with Undo</span></li></ol></div><div class="job"><h3>Undo a mistake</h3><ul>
+</ul><ol class="strip"><li><span class="n">1</span><b>Taps Delete on the todo's row</b><span class="in">1 tap</span><span class="st">List reloads at the top of the group, the todo is gone, flash &quot;Deleted: &lt;title&gt;&quot; with Undo</span></li></ol></div><div class="job"><h3>Undo a mistake</h3><ul>
 <li>Who, device, frequency: user · phone · weekly</li>
 <li>Data: the last single complete or delete only</li>
 <li>Budget: 1 input · rare</li>
@@ -245,11 +140,11 @@ browser; <b>Copy feedback</b> puts them on the clipboard to paste into Claude.</
 <ul>
 <li>Error path: too late (another action or page load happened) → &quot;This can no longer be undone.&quot;; list full at 500 → not restored, AC-022 message</li>
 <li>Undo or cancel: n/a</li>
-</ul><ol class="strip"><li><span class="n">1</span><b>Taps Undo in the flash</b><span class="in">1 tap</span><span class="st">List reloads at the todo, back in its old position (open again, or restored), flash names it</span></li></ol></div><div class="job"><h3>Reorder todos or lists</h3><ul>
+</ul><ol class="strip"><li><span class="n">1</span><b>Taps Undo in the flash</b><span class="in">1 tap</span><span class="st">List reloads at the todo, back in its old position; flash &quot;Open again: &lt;title&gt;&quot; after a tick-off, &quot;Restored: &lt;title&gt;&quot; after a delete</span></li></ol></div><div class="job"><h3>Reorder todos or lists</h3><ul>
 <li>Who, device, frequency: user · desktop sometimes, phone rarely · weekly</li>
 <li>Data: typical 5–20 items in a group, maximum 500 todos or 50 lists</li>
-<li>Budget: 1 tap per step moved (Move up/down), or 1 drag with JS · rare</li>
-<li>Bulk path: drag (JS) moves an item any distance in one input; without JS each step is one form post</li>
+<li>Budget: 1 drag with JS; without JS 1 tap to show the arrows, then 1 tap per step · rare</li>
+<li>Bulk path: drag (JS, press and hold the reorder handle, phone or desktop) moves an item any distance in one input; without JS each step is one form post</li>
 <li>Screens: Lists overview, List (todos)</li>
 <li>Story: none (rare)</li>
 <li>Like: Apple Reminders: press and drag a row; Todoist: drag handle on hover (desktop), long-press drag on phone</li>
@@ -257,8 +152,8 @@ browser; <b>Copy feedback</b> puts them on the clipboard to paste into Claude.</
 <ul>
 <li>Error path: stale order → R6 message and current order; the user moves again</li>
 <li>Undo or cancel: move it back</li>
-<li>Over budget because: without JS a move of k places costs k posts (AC-040 exchanges neighbours only); drag is the bulk path</li>
-</ul><ol class="strip"><li><span class="n">1</span><b>Drags the item by its handle to the new place (JS)</b><span class="in">1 drag</span><span class="st">Page reloads with the new order, flash &quot;Moved&quot;</span></li><li><span class="n">2</span><b>Or taps Move up / Move down on the item (no JS, or one step)</b><span class="in">1 tap per step</span><span class="st">Page reloads at the item in its new place</span></li></ol></div><div class="job"><h3>See and reopen completed todos</h3><ul>
+<li>Over budget because: without JS a move of k places costs 1 + k taps (AC-040 exchanges neighbours only); drag is the bulk path</li>
+</ul><ol class="strip"><li><span class="n">1</span><b>Presses and holds the item's reorder handle and drags it to the new place (JS)</b><span class="in">1 drag</span><span class="st">Page reloads with the new order, flash &quot;Moved: &lt;title&gt;&quot;</span></li><li><span class="n">2</span><b>Or taps the reorder handle</b><span class="in">1 tap</span><span class="st">Move up / Move down arrows shown on that row</span></li><li><span class="n">3</span><b>Taps Move up or Move down</b><span class="in">1 tap per step</span><span class="st">Page reloads at the item in its new place, its arrows still shown for the next step</span></li></ol></div><div class="job"><h3>See and reopen completed todos</h3><ul>
 <li>Who, device, frequency: user · phone · weekly</li>
 <li>Data: 0–500 done todos; typical a handful between clears</li>
 <li>Budget: 2 inputs (Show N completed, then the done control) · rare</li>
@@ -366,10 +261,246 @@ browser; <b>Copy feedback</b> puts them on the clipboard to paste into Claude.</
 <ul>
 <li>Error path: the item is gone → redirect to its list with &quot;That item no longer exists.&quot;</li>
 <li>Undo or cancel: leave the page; nothing was saved</li>
-</ul><ol class="strip"><li><span class="n">1</span><b>Submits a form whose item changed elsewhere</b><span class="in">none</span><span class="st">Same page with current data, &quot;Someone changed this in another tab. Compare with the current values below, then save again.&quot;, input kept, &quot;Current value: …&quot; beside text fields</span></li><li><span class="n">2</span><b>Saves again</b><span class="in">1 tap</span><span class="st">Normal success redirect and flash</span></li></ol></div><div class="fb" data-item="flows" data-title="Flows" data-yes="approve" data-no="changes"><label><input type="radio" name="d-flows" value="approve"> approve</label><label><input type="radio" name="d-flows" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+</ul><ol class="strip"><li><span class="n">1</span><b>Submits a form whose item changed elsewhere</b><span class="in">none</span><span class="st">Same page with current data, &quot;Someone changed this in another tab. Compare with the current values below, then save again.&quot;, input kept, &quot;Current value: …&quot; beside text fields</span></li><li><span class="n">2</span><b>Saves again</b><span class="in">1 tap</span><span class="st">Normal success redirect and flash</span></li></ol></div></details></section>
+<section id="reviews"><h2>Latest verdicts</h2><details><summary>foundation · judge · round 4 · <b>changes required</b></summary><h5>ui-judge · foundation · round 4 (extra)</h5>
+<p>MUST PASS</p>
+<ul>
+<li>primary job first: pass. In list-1440.png, list-768.png and list-390.png the list title, the open count and the open todos come first, and the add form is right there: inline from 1024 px, docked below that. Ticking off and adding are each one action. The tick-off 1/1, add-todo 3/3 and undo 1/1 stories are all on budget (round.json).</li>
+<li>direction and tokens: pass. Rows now carry the lilac tint (#ede0fc light, about #3f2d5c dark) with the outline, no shadow and no tilt, as the product owner decided. The band uses note lilac #cba6f7, the title is Sofia Sans Extra Condensed 300, the text is Urbanist, Add is lime #d4ff3f, and the radii are 24/16/12/pill, all matching tokens.css. Direction A now reads at first glance. Within the approved decision, the full-strength dark band is still the loudest surface on the page (see SHOULD FIX).</li>
+<li>every state designed: pass. Every state in map.md is drawn at 390/768/1440 in light and dark:</li>
+<li>default, completed shown, empty, all done</li>
+<li>the Done, Deleted and Open again flashes, Undo expired, refused at 500</li>
+<li>title error, date error, save failed, 500-limit disabled, in flight</li>
+<li>stale and gone</li>
+<li>move at the edges, after a move, and drag. Drag (state 20) is now in list-states-6 at all widths and modes.</li>
+<li>the no-completed variant, and the shell variants (display name, username-only KA, long name MW, each colour band, the new empty list)</li>
+</ul>
+<p>   The 485/486 &quot;more todos&quot; stand-ins in states 9 and 13 are fair stand-ins for a 500-row list.</p>
+<ul>
+<li>legible: pass. Body text is about 16 px at 390 and meta is 14 px. The dark overdue salmon and danger #ff9a8f can be read on plum. Lines at 1440 stay under about 80 characters. Ink on the lilac tint has plenty of contrast.</li>
+<li>responsive: pass. Each width is designed, not just scaled:</li>
+<li>390: the add form is docked; the overlap in full-page captures is explained in scope.md.</li>
+<li>768: one column with meta inline.</li>
+<li>1440: a 720 px column with the add form inline.</li>
+</ul>
+<p>   Nothing is clipped. One wrap defect is left: the delete icon is orphaned in the 390 dark band (SHOULD FIX).</p>
+<ul>
+<li>the bar: fail. Against dribble-4.webp, middle phone (sources.md: whitespace, display-type confidence, outlined-card craft):</li>
+<li>Display-type confidence: as good. &quot;Home&quot; in condensed 300 on the band is confident and to scale.</li>
+<li>Whitespace: worse. At 390 the trash, pencil and handle take about 40% of each row (add-todo/01-type-title.png: icons at about x 246/293/341 CSS px, title column about 130 px wide). Titles wrap every 2–3 words: &quot;Sort out the drawer…&quot; runs 7 lines, and &quot;Book the boiler service&quot; plus its date and badge is about 105 CSS px tall. The reference gives its card content room. Here the content is squeezed by controls.</li>
+<li>Outlined-card craft: worse. The cards in the reference use saturated pastels and each card has its own weight. These rows are 8 identical pale lilac bars of equal height, so the page reads as a striped table rather than a set of notes.</li>
+<li>one product: n/a (no reference-screen folder).</li>
+</ul>
+<p>QUALITY</p>
+<ul>
+<li>reference bar: 3/5.</li>
+<li>dribble-4: worse on whitespace and card craft (see 6), as good on display type.</li>
+<li>dribble-1 to dribble-3: the band and condensed title match their confidence. The rows still lack those references' colour range.</li>
+<li>dribble-5-sheet-1: the component discipline is comparable.</li>
+<li>distinctiveness: 3/5. The tinted rows, the pastel band and the condensed title now read as direction A, which is a clear gain on round 3. The row itself (circle, title, trash, pencil, dots) is still a stock todo row, and dark mode is a generic plum with a lime accent.</li>
+<li>hierarchy and rhythm: 3/5.</li>
+<li>Band, rows and form step down clearly at 1440 and 768.</li>
+<li>At 390, row heights jump from 64 to about 105 to about 150 px only because titles wrap against the icon cluster, so the vertical rhythm breaks (list-390.png, add-todo/01).</li>
+<li>In list-states-2, the flash rows have the same height and outline as todo rows, so they don't step back in the hierarchy.</li>
+<li>restraint: 4/5. One accent (lime), one note colour per list, no shadows on rows, no motion. Three always-visible icons on every row is the main source of noise, but that follows the product owner's decision.</li>
+<li>copy: 4/5. The empty states are short and warm: &quot;Nothing on this list yet / Add your first todo below.&quot;, &quot;All done. Nice.&quot; The flash copy follows the decision. &quot;485 more open todos, then the add form, disabled&quot; is a designer's note left inside the mock and reads awkwardly.</li>
+<li>usability at a glance: 3/5.</li>
+<li>The &quot;Open again: Water the plants&quot; flash uses the same lime check circle as a done todo and sits right above the reopened open row (undo/01-tap-undo.png, list-states-2 state 7). It reads as &quot;this todo is done&quot;, the opposite of what happened.</li>
+<li>Destructive actions look different in different places. The row trash is a neutral ink icon with the same weight as edit. The band's delete-list icon is red-outlined.</li>
+<li>At 390 the delete and edit targets sit about 48 px apart, next to each other, with no separation. The risk of tapping delete by mistake is mitigated by Undo, but the two still look the same.</li>
+</ul>
+<p>AWWWARDS ESTIMATE</p>
+<p>n/a (no quality-bar.md)</p>
+<p>PREVIOUS FINDINGS</p>
+<ul>
+<li>Todo rows read as direction B (white, generic): fixed. Rows are tinted with the list colour and outlined, as the product owner decided.</li>
+<li>State 20, drag in progress, missing: fixed. list-states-6 at 390/768/1440 light and dark shows the lifted row with a 2 px outline and a drop bar with end dots between rows 2 and 3.</li>
+<li>Band actions wrapping in 390 dark: partly fixed. They were split 1/2/1 and are now 2/1, with the delete icon orphaned alone on a second line, right-aligned. Seen in list-390-dark.png, shell-390-dark.png and list-states-1 to 6-390-dark.png.</li>
+<li>Dark band overhanging the row column: fixed. In list-1440-dark.png the band and rows both span x about 491–1472, and the band text sits on the row text line (about x 580). The same holds in list-768-dark.png.</li>
+<li>Dark bands at full-strength pastel: not fixed. They are still #cba6f7 slabs on plum. The inset pastel card is the product owner's decision, so this is now only about glare (SHOULD FIX).</li>
+<li>Space between the handle and More: no longer applies, because the More menu was removed.</li>
+<li>Components sheets unreadable as single captures: not fixed. components-1440 is 29,328 px tall, components-390 is 49,108 px, components-768 is 32,576 px, and components-1440-dark is 29,488 px.</li>
+<li>&quot;Todos 1–6&quot; placeholders: mostly fixed. Only the 500-limit stand-ins remain (states 9 and 13), which is acceptable.</li>
+<li>Heavy focus ring on the add input: not fixed. It is about 4 px solid black in add-todo/00 and add-todo/01 (input at about y 1240–1318 displayed).</li>
+<li>Token files and direction notes missing from the folder: fixed.</li>
+</ul>
+<p>BLOCKING</p>
+<ul>
+<li>add-todo/01-type-title.png and list-390.png, every row at 390: the trash, pencil and handle sit at about 48 px pitch and take about 40% of the row, so titles wrap every 2–3 words. &quot;Sort out the drawer…&quot; runs 7 lines and row heights swing from 64 to about 150 px. Change: put the three icons at a tight 44 px pitch with no gap between them, flush right (about 132 px in total). Also move the due date and Overdue badge onto one meta line under the title. Titles should then get about 190 px, and typical rows stay at 1–2 lines.</li>
+<li>undo/01-tap-undo.png at about y 870–950, and list-states-2 state 7 at every width: the &quot;Open again: &lt;title&gt;&quot; flash uses the lime check circle, which is the done checkbox, and has the full row outline. It reads as a completed todo sitting above the same todo shown open. Change: give flash rows their own glyph (an undo or info icon, never the checkbox circle) and a flatter shape, for example no outline, the ground fill and 48 px height, so they don't read as todos. Keep the lime check for &quot;Done:&quot; only, if at all.</li>
+</ul>
+<p>SHOULD FIX</p>
+<ul>
+<li>list-390-dark.png, shell-390-dark.png and list-states-1 to 6-390-dark.png, band actions: the delete-list icon wraps alone onto a second line, while light 390 fits all three on one line. Change: use the same inset as the light band, or tighten the action gap from about 16 to 8 px, so that Mark all done, Clear completed and the 44 px delete fit on one row inside the inset card.</li>
+<li>list-1440.png and list-390.png, the row trash compared with the band delete-list icon: the row trash is a neutral ink icon with the same weight as edit, while the band delete is red-outlined. Change: show delete the same way everywhere. Either give the row trash danger #b3261e (dark #ff9a8f), or make the band icon neutral and show danger only on confirmation.</li>
+<li>list-1440.png and list-390.png, the row field: all 8 rows are the same pale #ede0fc with the same outline, which looks like table stripes and is weaker than dribble-4's saturated cards. Change: within the tinted-row decision, push the row fill one step toward the note colour (about a 50% blend of #cba6f7 into paper), or use the full note colour for the row under focus or being moved, so the column has some variation.</li>
+<li>list-1440-dark.png and shell-1440-dark.png, the band: the full-strength #cba6f7 card on #1e1626 is the brightest area on screen and pulls the eye away from the rows. Change: keep it a pastel inset card as decided, but lower the glare. For example, cut the card's height (pad 32 px instead of about 48), or drop the fill about 10% in lightness so it sits closer to the dark tints.</li>
+<li>list-states-3 state 9, the dashed &quot;485 more open todos, then the add form, disabled&quot; box: this is a designer's note shown as UI. Change: label it as an annotation outside the mock frame, or draw it as a collapsed &quot;485 more&quot; divider in the row style.</li>
+</ul>
+<p>NITS</p>
+<ul>
+<li>add-todo/00-*.png and add-todo/01-type-title.png, the add input's focus ring: about 4 px solid black, heavier than the 3 px focus token and every other outline. Change: use the 3 px focus token, with a 2 px offset.</li>
+<li>components-1440.png, components-390.png, components-768.png and their dark versions: single captures 29k–49k px tall, which can't be reviewed at full size. Change: capture one image per component section.</li>
+<li>list-1440.png, the light band: its title lines up with the rows' outer edge (x about 496), while in dark mode it lines up with the row text (about 580). Change: line both modes up on the row text line.</li>
+<li>list-1440.png, the light band: its rounded bottom corners meet the viewport edges, which looks unintentional on a full-bleed element. Change: square bottom corners when full-bleed, or inset the band by the gutter.</li>
+<li>list-390.png, the light band: &quot;Mark all done&quot; starts at about x 43 while the title starts at about x 32. Change: line the action row up on the left with the title, or right-align it the same way at every width.</li>
+</ul>
+<p>VERDICT: changes required</p></details><details><summary>foundation · motion · round 1 · <b>changes required</b></summary><p>MUST PASS</p>
+<ul>
+<li>primary job first: pass. The motion never hides the list or the add form for long. In motion-390/frames/003.png (133 ms) and motion-1440/frames/002.png (67 ms) the restored row &quot;Water the plants&quot; is already readable at about 50–80% opacity, and it is fully settled by 004.png (200 ms). One thing the evidence muddies: in motion-390/frames/002–004.png the docked &quot;New todo&quot; form is not visible, and it only appears in 005.png, after the recorder scrolls about 160 px (see SHOULD FIX).</li>
+<li>direction and tokens: pass. Measured at 390, both elements settle between frames 003 and 004 (133–200 ms), which matches <code>duration.base</code> 200 ms within the ±67 ms frame step. Directions follow the spec:</li>
+<li>Flash &quot;Open again: Water the plants&quot;: y about 161 → 163 → 164 (390). At 1440 it reaches 121 → 124, so it drops into place.</li>
+<li>Restored row: y about 223 → 220 (390) and 184 → 180 (1440), so it rises into place.</li>
+<li>The offset is about 4 px at 67 ms, half of the 8 px travel, which fits a decelerating <code>ease.standard</code>.</li>
+<li>Nothing else animates and there is no height animation. In 001.png at both widths the gap for the two entering elements is reserved at first paint (390: y about 510–630; 1440: y about 367–487), so nothing below moves when they appear.</li>
+<li>every state designed: fail. The motion spec defines a reduced-motion state for every element (&quot;appears at once&quot;), but the folder has no recording with <code>prefers-reduced-motion: reduce</code>. Also missing:</li>
+<li><code>final-390.png</code> and <code>final-1440.png</code>, which scope.md lists as evidence.</li>
+<li>Any dark-mode recording. That matters here because a lilac row at partial opacity on the ink-plum ground is a different picture from light mode.</li>
+<li>The &quot;added row&quot; trigger. It uses the same class, so this one is acceptable, but it is unrecorded.</li>
+<li>legible: pass. Text is fully opaque by 200 ms. No frame shows blurred or clipped text apart from the font swap noted below.</li>
+<li>responsive: pass. The motion is the same at 390 and 1440. At 1440 only 67 ms of the burst was caught, but that frame (002.png) matches 390's 002.png exactly in opacity and offset.</li>
+<li>the bar: pass. Against dribble-5, burst 2 (sources.md: motion timing), frames 008–010:</li>
+<li>Character: as good. The reference cards fade and rise with a decelerating settle. This round does the same.</li>
+<li>Scale: it is deliberately smaller. The rise is 8 px against about 40 px in the reference (card top y 565 → 523 in 008 → 010), and it takes 200 ms against about 470 ms. That is right for one element on a frequent action rather than a four-card stagger on first open.</li>
+<li>one product: n/a (no reference-screen folder)</li>
+</ul>
+<p>QUALITY</p>
+<ul>
+<li>reference bar: 4/5. dribble-5 burst 2: as good. The fade and rise and the easing feel are the same, scaled down to suit a repeated confirmation. What is lost is the reference's sequencing, because the flash and the row start in the same frame (see NITS).</li>
+<li>distinctiveness: 4/5. Fade plus 8 px translate is the stock entry, but the flash dropping while the row rises, so both close on the seam between them, is a considered detail. The brief deliberately asks for quiet motion, so the stock vocabulary is a choice here, not a default.</li>
+<li>hierarchy and rhythm: 4/5. Both elements share one duration and easing, so they read as one event. Cause and effect (message, then the row it refers to) is not staged: in 390/002.png both are at the same opacity.</li>
+<li>restraint: 5/5. There is one element pair, 8 px of travel, 200 ms, no exit motion and no layout animation. It reads as a confirmation, not a show.</li>
+<li>copy: 4/5. &quot;Open again: Water the plants&quot; names the todo and the action, and it now carries the undo glyph rather than the checkbox. No other copy changed this round.</li>
+<li>usability at a glance: 4/5. At 200 ms it is fast enough not to block a quick add-then-add-again rhythm, and slow enough for the eye to find the row. In 390/001.png the font swap reflows the rows under the entering row, which undercuts the &quot;nothing shifts&quot; promise (SHOULD FIX).</li>
+</ul>
+<p>AWWWARDS ESTIMATE</p>
+<p>n/a</p>
+<p>PREVIOUS FINDINGS</p>
+<p>The round 4 findings are all layout. Layout was approved at gate 2, so they are not judged again here. Status as seen in these frames:</p>
+<ul>
+<li>Flash row used the done checkbox and the row outline: fixed. motion-390/frames/004.png shows an undo arrow glyph, no outline and the ground fill.</li>
+<li>Row trash neutral while the band delete is red: fixed. The row trash is red in every frame.</li>
+<li>Row icon cluster squeezing titles at 390: unchanged (&quot;Sort out the drawer…&quot; still runs 6 lines in 390/004.png). Out of scope, approved at gate 2.</li>
+<li>Band actions wrapping at 390 dark: not visible in this evidence (light mode only).</li>
+<li>Rows identical pale lilac, dark band glare, &quot;485 more&quot; annotation, focus ring, components captures, band alignment nits: out of scope this round, not judged.</li>
+</ul>
+<p>BLOCKING</p>
+<ul>
+<li>Folder as a whole, reduced motion: there is no evidence that <code>.flash</code> and <code>.todo.is-entering</code> appear at once with <code>prefers-reduced-motion: reduce</code>. Change: record list-states-2.html state 7 at 390 with reduced motion emulated (Playwright <code>reducedMotion: 'reduce'</code>). Frame 001 must already equal the settled state: flash at full opacity in place, row at full opacity in place, no reserved gap. In CSS, the <code>@media (prefers-reduced-motion: reduce)</code> rule should set <code>animation: none</code> on both selectors, not just a shorter duration, because with <code>fill-mode: both</code> a near-zero duration still paints one frame at opacity 0.</li>
+</ul>
+<p>SHOULD FIX</p>
+<ul>
+<li>motion-390/frames/001.png compared with 002.png (and motion-1440/frames/001.png): the first paint uses the fallback sans, not Urbanist or Sofia Sans.</li>
+<li>At 390, &quot;Book the boiler service&quot; wraps to two lines (y about 441–465) and then reflows to one line (002, y about 85). The band actions also reflow.</li>
+<li>This happens during the entry, so rows shift under the entering row, which contradicts the spec's &quot;layout is final at first paint, so nothing below shifts&quot;.</li>
+<li>Change: add <code>&lt;link rel=&quot;preload&quot; as=&quot;font&quot; type=&quot;font/woff2&quot; crossorigin&gt;</code> for the Urbanist and Sofia Sans Extra Condensed woff2 files, and use <code>font-display: optional</code> (or a size-adjusted fallback <code>@font-face</code> with <code>size-adjust</code> and <code>ascent-override</code> matched to Urbanist).</li>
+<li>If this is only the recorder loading fonts from file://, re-record after <code>document.fonts.ready</code> and say so.</li>
+<li>motion-390/frames/002–005.png: the recorder scrolls during the burst (content jumps about 160 px between 004 and 005), and the docked &quot;New todo&quot; form is missing in 002–004 but present in 005. Change: re-record with the viewport positioned on state 7 before navigation, so no scroll happens during the 200 ms. Confirm that the docked form is present from the first frame. If it really does pop in, that is unspecified motion and must be removed.</li>
+<li>motion-1440/: only 67 ms of the 200 ms burst was caught. Change: start recording before the page paints (start the recorder, then navigate), so all 3–4 frames of the entry are captured at 1440.</li>
+<li>Missing from the folder: <code>final-390.png</code>, <code>final-1440.png</code> (named in scope.md), and a dark-mode recording at 390. Change: add them. The dark one should confirm that the half-opaque row on #1e1626 does not flash darker than its settled tint.</li>
+</ul>
+<p>NITS</p>
+<ul>
+<li>motion-390/frames/002.png, flash at y about 161 and row at y about 223: both start at the same instant, so the message and the row it refers to arrive together. Change, if an existing shorter duration token exists (for example <code>duration.fast</code>): put it as <code>animation-delay</code> on <code>.todo.is-entering</code>, so the flash leads and the row follows. Keep <code>fill-mode: both</code> so the row stays hidden during the delay. If no such token exists, leave it, because the spec forbids new tokens.</li>
+</ul>
+<p>VERDICT: changes required</p>
+<p>The motion itself matches the spec: about 200 ms, 8 px in opposite directions, a decelerating curve, layout reserved, no exit motion. It reads as a quiet confirmation in keeping with dribble-5. The only blocker is the missing reduced-motion evidence. Once that recording is added, and the font swap and re-recording items are resolved, it should approve.</p></details><details><summary>foundation · ux · round 4 · <b>changes required</b></summary><h5>ux-critic · foundation · round 4 (extra)</h5>
+<p>MUST PASS</p>
+<ul>
+<li>effort within budget: pass — tick-off 1/1, add-todo 3/3, undo 1/1 (story.json and round.json; the undo setup frame costs 0 inputs). Delete (1) and Edit (3) aren't storied this round. The row now shows them directly, which fits flows.md's new budgets.</li>
+<li>repetition handled: pass — none of the three jobs sets the same value on 3 or more items. &quot;Mark all done&quot; is still a visible band button, so a whole list costs 2 inputs with its confirmation (list-390.png, band). Repeat adds come back to an empty, focused field (add-todo/02-press-enter.png).</li>
+<li>really clickable: pass — tick-off has no simulated steps and add-todo has none. Undo has 1 (&quot;setup-after-ticking-water-the-plants&quot;, 0 inputs). flows.md marks Undo as rare and scope.md declares the step, so it is allowed.</li>
+<li>typical data: pass — the stories run on &quot;Home&quot;: 8 open, 1 overdue, 3 completed, mostly undated, and one 90-character title. Maximum cases: shell-390.png has a 200-character Peach list name and the long display name. list-states-5-390.png, state 13, has 488 open + 12 completed with the form disabled.</li>
+<li>recovery: pass — every error path and undo in the round is designed and reachable in one step:</li>
+<li>tick-off shows &quot;Done: Water the plants · Undo&quot; where the row was (tick-off/00).</li>
+<li>Undo restores the todo with &quot;Open again: Water the plants&quot; (undo/01).</li>
+<li>delete shows &quot;Deleted: Replace the hallway bulb · Undo&quot; (list-states-2-390.png, state 6).</li>
+<li>Undo expired and Undo refused at 500 (list-states-3-390.png, states 8 and 9).</li>
+<li>create errors keep the input (list-states-4-390.png, states 10 and 11). Save failed keeps the input too (state 12).</li>
+<li>stale data is flagged at the row with &quot;Changed&quot; (state 15), and a gone item says &quot;That item no longer exists.&quot; (state 16).</li>
+<li>one-tap row Delete is backed by Undo; Delete list keeps its confirmation.</li>
+<li>matches the category: fail —</li>
+<li>Tick off vs Apple Reminders: worse, on finding the row. At 390×844 the header and band take ~261 CSS px and the two-row dock ~159. Three always-visible icons narrow the title column to ~135 CSS px, so &quot;Book the boiler service&quot; wraps to 2 lines and the 90-character title to 7. Only 3 of the typical 8 rows show without scrolling (list-390.png; 4 of 8 in round 3). In dark mode about 2 (list-390-dark.png). Reminders shows a typical 8-item list on one screen.</li>
+<li>Tick off vs Google Tasks: as good. The row leaves the open group, &quot;Show 4 completed&quot; counts it, and Undo sits in place.</li>
+<li>Add vs Google Tasks: as good on phone (docked field in thumb reach, &quot;Added: Buy oat milk&quot; in the dock). The keyboard after the reload is still unverified.</li>
+<li>Add vs Todoist: worse on desktop. At 1440 the field starts at about 1,040 CSS px, below a 900 px viewport, with no quick-add key (list-1440.png). Round 3 called this &quot;worse&quot; yet passed the item. That was lenient, and this verdict corrects it.</li>
+<li>Undo vs Google Tasks and Gmail: as good. One tap, the todo is named, and it returns to its old place.</li>
+</ul>
+<p>QUALITY</p>
+<ul>
+<li>heuristics: 4/5 — total 32/40. Scores: visibility 4, real-world match 4, control 3, consistency 4, error prevention 3, recognition 3, flexibility 3, minimalism 3, error recovery 3, help 2. Under 3:</li>
+<li>Help 2, unchanged. The list page still never says when a todo turns overdue. &quot;Due today&quot; without a badge (list-390.png, &quot;Return the parcel…&quot;) only implies the rule. Nothing visible changed, so the score stays.</li>
+<li>cognitive load: 3/5 (down from 4) — each row now has 5 elements: circle, title and date, trash, pencil, handle. Over 8 rows that is 24 icons in a column beside a squeezed title. The first view holds 3 of 8 rows, so the frequent job's target is often hidden behind a scroll. Still good: completed todos are folded away, nothing has to be remembered between screens, and the band has ≤4 actions with Delete list set apart in red.</li>
+<li>defaults and order: 3/5 (down from 4) — at 390 the date pill takes a whole second dock row (~55 CSS px) for a field used on under 1 in 5 todos. At 768 the same dock fits on one row (list-768.png). The desktop form is still below the fold (list-1440.png). Still good: the dock sits in the thumb zone, new todos go last in the open group, and the pill shows the native placeholder with no value set.</li>
+<li>feedback: 4/5 — every action names its item where the user is looking: Done, Added (in the dock), Deleted, Open again, Moved. The stale message sits at the changed row with &quot;Changed&quot;. Add has an in-flight state (state 14). Deducted: &quot;This can no longer be undone.&quot; (state 8) and &quot;A list can hold at most 500 todos.&quot; (state 9) name neither the todo nor the failed action. On phone the new row isn't in view after the add reload (add-todo/02: the page is at the top and &quot;Buy oat milk&quot; is at the bottom).</li>
+<li>personas: 4/5 — where each one hesitates:</li>
+<li>Casey (one-handed phone user, the product's &quot;many short visits&quot; user): tick-off on a typical 8-item list. Rows 4–8 sit behind the dock and need a scroll first. The trash icon is ~48 CSS px from the pencil, so a thumb slip deletes; Undo recovers it in 1 tap.</li>
+<li>Jordan (first-timer): the icon-only trash and pencil on each row. The same trash icon on the band means &quot;delete the whole list&quot;, where it is red-outlined and confirmed. The red outline is the only cue that separates the two.</li>
+<li>Sam (screen reader): after a tick-off reload. The images don't show whether focus lands on the in-place &quot;Done … Undo&quot; flash, or what the icon buttons are called (&quot;Delete Water the plants&quot;?).</li>
+<li>Alex (power user): desktop add. The field is below the fold and there's no focus shortcut.</li>
+</ul>
+<p>PREVIOUS FINDINGS</p>
+<ul>
+<li>SHOULD FIX: the Undo-refused-at-500 flash names neither the todo nor a next step: not fixed. list-states-3-390.png, state 9 still reads only &quot;A list can hold at most 500 todos.&quot; The disabled form in list-states-5-390.png, state 13 still gives no &quot;Clear completed&quot; route.</li>
+<li>SHOULD FIX: the desktop add form sits below the fold: not fixed. list-1440.png puts the field at about 1,040 CSS px, with no shortcut.</li>
+<li>SHOULD FIX: the keyboard after the add reload is unverified: not fixed. There is no device evidence and no note in flows.md.</li>
+<li>SHOULD FIX / Help 2: no overdue explanation on the list page: not fixed.</li>
+<li>NIT: the year-0026 date error suggests no fix: not fixed (list-states-4-390.png, state 11).</li>
+<li>NIT: &quot;Restored:&quot; for an un-complete: fixed. undo/01 and list-states-2-390.png, state 7 now read &quot;Open again: Water the plants&quot;.</li>
+<li>NIT: &quot;This can no longer be undone.&quot; doesn't name the todo: not fixed (list-states-3-390.png, state 8).</li>
+<li>NIT: handle and More ~45 CSS px apart: superseded. More is gone. The new spacing, trash ~48 px from pencil, is noted under NITS.</li>
+<li>Round 3 cognitive-load deduction (about 4 of 8 rows visible on phone): worse. Now 3 of 8 in light and about 2 in dark.</li>
+<li>Round 3 persona Jordan, the icon-only &quot;⋯&quot; hiding Edit and Delete: partly fixed. Both are visible now, but still icon-only.</li>
+</ul>
+<p>BLOCKING</p>
+<ul>
+<li>list-390.png and list-390-dark.png, the first screen of the list page at 390 (tick-off).</li>
+<li>Who it hurts: the phone user ticking off, many times a day.</li>
+<li>Measured cost: header and band ~261 CSS px (dark ~318, because Delete list wraps to its own line) plus a two-row dock of ~159 leave ~424 px of a 390×844 viewport for rows. Titles wrap in a ~135 px column, so 3 of the typical 8 rows show; in dark mode about 2. For most todos in a typical list, a tick-off is a scroll plus a tap.</li>
+<li>Change, aiming for at least 5 of 8 rows at 390×844:</li>
+<li>dock on one row: the title field plus Add, with the date pill shown on <code>:focus-within</code> (CSS, no JS, still a visible native pill while adding) or as a compact pill on the same row (about −55 px);</li>
+<li>band: put the actions on the counts line and tighten the title block (about −50 px);</li>
+<li>row: a narrower circle gutter and icon spacing that still keeps WCAG 2.2 target sizes, so typical 2–6-word titles fit on one line (title column about 175 px).</li>
+<li>Apple Reminders fits a typical list on one screen.</li>
+<li>list-1440.png, the &quot;New todo&quot; card after the last open row.</li>
+<li>Who it hurts: the desktop user tidying a list.</li>
+<li>Measured cost: the field starts at about 1,040 CSS px at the typical 8 todos and about 2,000 at 20. That is 1–2 uncounted scrolls per add.</li>
+<li>Change: a key that focuses the field, as in Todoist's &quot;q&quot; quick-add. Or, keeping the approved inline form, a &quot;New todo&quot; link in the band that jumps to <code>#add</code>.</li>
+</ul>
+<p>SHOULD FIX</p>
+<ul>
+<li>list-states-3-390.png, state 9 (&quot;A list can hold at most 500 todos.&quot;).</li>
+<li>Who it hurts: the Undo user whose delete can't be restored.</li>
+<li>Problem: the flash doesn't say the Undo failed or which todo is lost, and offers no way out.</li>
+<li>Change: &quot;Couldn't restore 'Replace the hallway bulb': a list can hold at most 500 todos.&quot; with a &quot;Clear completed&quot; link. Do the same in list-states-5-390.png, state 13: &quot;Clear 12 completed to make room.&quot; Apple Reminders puts &quot;Clear&quot; next to the completed count.</li>
+<li>list-390.png, any dated row, and the band's &quot;1 overdue&quot;.</li>
+<li>Who it hurts: every user meeting the overdue badge (this is the Help 2 heuristic).</li>
+<li>Problem: nothing on the page explains when a todo turns overdue.</li>
+<li>Change: a one-line hint, or the badge's accessible name: &quot;Overdue: the due date has passed in your timezone&quot;.</li>
+<li>add-todo/02-press-enter.png, after the add reload.</li>
+<li>Who it hurts: the phone user adding several todos.</li>
+<li>Problem 1: the new row &quot;Buy oat milk&quot; is at the page bottom while the page sits at the top. <code>#add</code> targets the fixed dock, which doesn't scroll the page.</li>
+<li>Change 1: point the fragment at the end of the open group, so the new row lands just above the dock as flows.md step 3 says.</li>
+<li>Problem 2: the keyboard after the reload is still unverified. If it drops, each further add costs 3 inputs, not 2.</li>
+<li>Change 2: check on a device. If the keyboard drops, write the 3-input repeat cost into flows.md. Google Tasks keeps the keyboard up between tasks.</li>
+<li>list-390-dark.png, the band.</li>
+<li>Who it hurts: dark-mode phone users.</li>
+<li>Problem: the inset card is narrower, so the Delete list icon wraps alone onto a third line. That adds ~57 CSS px and orphans a destructive control.</li>
+<li>Change: keep all three actions on one line at 390 in both modes.</li>
+</ul>
+<p>NITS</p>
+<ul>
+<li>list-390.png, each row: the trash sits ~48 CSS px, centre to centre, from the pencil, next to the title. A slip deletes. Undo covers it, but putting Edit first and Delete last, beside the handle, would keep the destructive tap away from the title.</li>
+<li>list-states-3-390.png, state 8: &quot;Can't undo 'Water the plants' any more&quot; would match the other flashes.</li>
+<li>list-states-4-390.png, state 11: the year-0026 error could offer &quot;Did you mean 2026?&quot;.</li>
+<li>list-390.png, dock: flows.md says the calendar sits &quot;beside the field&quot;. At 390 it sits on the row below, beside Add. Align the wording or the layout.</li>
+<li>undo/01-tap-undo.png: &quot;Open again&quot; uses the same lime tick as &quot;Done&quot;. A neutral icon would avoid reading as &quot;completed&quot;.</li>
+</ul>
+<p>Questions skipped: delegated run</p>
+<p>VERDICT: changes required</p></details></section>
 </main>
 <script>
-const KEY = 'ui-review:' + location.pathname + ':direction and flows';
+const KEY = 'ui-review:' + location.pathname + ':foundation';
 const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
 const fbs = [...document.querySelectorAll('.fb')];
 function state() {
@@ -402,7 +533,7 @@ document.addEventListener('change', paint);
 paint();
 function feedbackMarkdown() {
   const s = state();
-  const lines = ['## Design review feedback: direction and flows', ''];
+  const lines = ['## Design review feedback: foundation', ''];
   if (s.pick) lines.push('Chosen direction: ' + s.pick, '');
   for (const v of Object.values(s.items)) {
     if (!v.decision && !v.comment.trim()) continue;

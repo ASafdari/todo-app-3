@@ -1,0 +1,27 @@
+/* List page (reference screen): page rhythm, then mockup chrome.
+   Components live in app.css; values come only from tokens.css. */
+
+/* ---------- List page rhythm ----------
+   Group spacing comes from app.css (.groups). Only the list-page extras here. */
+/* "Added: <title>" sits in the dock, just above the form. */
+.dock > .flash-solo { margin-bottom: var(--spacing-3); }
+
+/* ---------- Mockup chrome: state labels and elided rows ---------- */
+.mock { padding-bottom: var(--spacing-10); }
+.mock + .mock { border-top: var(--stroke-outline) dashed var(--color-divider); padding-top: var(--spacing-6); }
+.mock.room { padding-bottom: 240px; }
+/* In the state galleries each state is its own phone screen: the docked add
+   form pins to the bottom of its state, not of the whole sheet. */
+.gallery .mock { contain: layout; }
+.mock-label { margin-bottom: var(--spacing-3); font-size: var(--text-meta); font-weight: var(--font-weight-medium); color: var(--color-ink-muted); }
+.mock-label b { color: var(--color-ink); font-weight: var(--font-weight-semibold); }
+.mock-label code { font-family: var(--font-text); font-weight: var(--font-weight-semibold); color: var(--color-ink); }
+.mock-gap {
+  display: flex; align-items: center; gap: var(--spacing-3); min-height: var(--spacing-12); margin: 0;
+  font-size: var(--text-meta); font-weight: var(--font-weight-medium); color: var(--color-ink-muted); white-space: nowrap;
+}
+.mock-gap::before, .mock-gap::after { content: ""; flex: 1; border-top: var(--stroke-outline) solid var(--color-divider); }
+
+/* Drag-in-progress state: the lifted row hangs over the row above the marker,
+   as the pointer holds it, with the same offset as in components.html. */
+.todos > .drag-lift { margin: calc(-1 * var(--spacing-8)) calc(-1 * var(--spacing-2)) 0 var(--spacing-6); }

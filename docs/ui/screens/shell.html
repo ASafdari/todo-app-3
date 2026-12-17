@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App shell · Todo</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+/* Mockup chrome only: state labels and the empty content region. */
+.mock { padding-bottom: var(--spacing-10); }
+.mock + .mock { border-top: var(--stroke-outline) dashed var(--color-divider); padding-top: var(--spacing-6); }
+.mock-label { margin-bottom: var(--spacing-3); font-size: var(--text-meta); font-weight: var(--font-weight-medium); color: var(--color-ink-muted); }
+.mock-label b { color: var(--color-ink); font-weight: var(--font-weight-semibold); }
+.region {
+  display: grid; place-items: center; min-height: 160px;
+  border: var(--stroke-outline) dashed var(--color-divider); border-radius: var(--radius-row);
+  font-size: var(--text-meta); color: var(--color-ink-muted);
+}
+.page.is-short { padding-bottom: 0; }
+.page-head { margin-bottom: var(--spacing-6); }
+</style>
+</head>
+<body>
+
+<!-- 1. Signed in with a display name -->
+<section class="mock" aria-labelledby="s1">
+  <p class="mock-label wrap" id="s1"><b>Signed in, display name.</b> Display name "Sam Nakamura", initials SN.</p>
+  <header class="app-header">
+    <div class="wrap topbar">
+      <a class="brand" href="overview.html">Todo</a>
+      <div class="account">
+        <a class="avatar" href="settings.html" aria-label="Signed in as Sam Nakamura">SN</a>
+        <form method="post" action="#signout"><button class="text-btn signout" type="submit">Sign out</button></form>
+      </div>
+    </div>
+  </header>
+  <main class="wrap page is-short">
+    <h1 class="page-title page-head">Your lists</h1>
+    <div class="region">Content region</div>
+  </main>
+</section>
+
+<!-- 2. Username only -->
+<section class="mock" aria-labelledby="s2">
+  <p class="mock-label wrap" id="s2"><b>Signed in, username only.</b> No display name; username "kai_2049", initials from its first two characters. Initials hovered: they link to Settings.</p>
+  <header class="app-header">
+    <div class="wrap topbar">
+      <a class="brand" href="overview.html">Todo</a>
+      <div class="account">
+        <a class="avatar is-hover" href="settings.html" aria-label="Signed in as kai_2049">KA</a>
+        <form method="post" action="#signout"><button class="text-btn signout" type="submit">Sign out</button></form>
+      </div>
+    </div>
+  </header>
+  <main class="wrap page is-short">
+    <div class="region">Content region</div>
+  </main>
+</section>
+
+<!-- 3. Long display name -->
+<section class="mock" aria-labelledby="s3">
+  <p class="mock-label wrap" id="s3"><b>Long display name.</b> "Maximiliana Oyelaran-Featherstonehaugh de la Cruz Whitfield": initials stay two characters, the full name is the link's accessible name. Initials focused.</p>
+  <header class="app-header">
+    <div class="wrap topbar">
+      <a class="brand" href="overview.html">Todo</a>
+      <div class="account">
+        <a class="avatar is-focus" href="settings.html" aria-label="Signed in as Maximiliana Oyelaran-Featherstonehaugh de la Cruz Whitfield">MW</a>
+        <form method="post" action="#signout"><button class="text-btn signout" type="submit">Sign out</button></form>
+      </div>
+    </div>
+  </header>
+  <main class="wrap page is-short">
+    <div class="region">Content region</div>
+  </main>
+</section>
+
+<!-- 4–8. List page: the header inside the band, once per note colour -->
+<section class="mock" aria-labelledby="s4">
+  <p class="mock-label wrap" id="s4"><b>List page, Lilac band.</b> Back link, title, counts and "Rename" as a pencil beside the title, and the list actions: Mark all done (secondary), Clear completed (text), Delete list (destructive trash icon), right-aligned on the counts line, after "New todo" (a link to the add form, from 1024 px only) (on a phone they take the next line, still one line). Title and counts sit on the rows' text line. The header stays on the page ground with a 1 px rule; the band is an outlined card the width of the row column, rounded on all four corners. Open and done todos, so all show.</p>
+  <header class="app-header">
+    <div class="wrap topbar">
+        <a class="back" href="overview.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Your lists</a>
+        <div class="account">
+          <a class="avatar" href="settings.html" aria-label="Signed in as Sam Nakamura">SN</a>
+          <form method="post" action="#signout"><button class="text-btn signout" type="submit">Sign out</button></form>
+        </div>
+    </div>
+  </header>
+  <div class="band is-lilac">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="band-title-row"><h1 class="band-title">Home</h1><a class="icon-btn band-rename" href="rename-list.html" aria-label="Rename 'Home'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="band-line">
+          <p class="band-meta">8 open, <span class="od">1 overdue</span></p>
+          <nav class="band-actions" aria-label="List actions">
+            <a class="btn btn-secondary band-new" href="#add"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>New todo</a>
+            <a class="btn btn-secondary" href="confirm-mark-done.html">Mark all done</a>
+            <a class="text-btn" href="confirm-clear.html">Clear completed</a>
+            <a class="btn btn-danger btn-icon" href="confirm-delete-list.html" aria-label="Delete list 'Home'" title="Delete list 'Home'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main class="wrap page is-short"><div class="region">Content region</div></main>
+</section>
+<section class="mock" aria-labelledby="s5">
+  <p class="mock-label wrap" id="s5"><b>List page, Mint band.</b> No done todos, so no "Clear completed"; no overdue count. The Rename pencil hovered.</p>
+  <header class="app-header">
+    <div class="wrap topbar">
+        <a class="back" href="overview.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Your lists</a>
+        <div class="account">
+          <a class="avatar" href="settings.html" aria-label="Signed in as kai_2049">KA</a>
+          <form method="post" action="#signout"><button class="text-btn signout" type="submit">Sign out</button></form>
+        </div>
+    </div>
+  </header>
+  <div class="band is-mint">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="band-title-row"><h1 class="band-title">Groceries</h1><a class="icon-btn band-rename is-hover" href="rename-list.html" aria-label="Rename 'Groceries'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="band-line">
+          <p class="band-meta">12 open</p>
+          <nav class="band-actions" aria-label="List actions">
+            <a class="btn btn-secondary band-new" href="#add"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>New todo</a>
+            <a class="btn btn-secondary" href="confirm-mark-done.html">Mark all done</a>
+            <a class="btn btn-danger btn-icon" href="confirm-delete-list.html" aria-label="Delete list 'Groceries'" title="Delete list 'Groceries'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main class="wrap page is-short"><div class="region">Content region</div></main>
+</section>
+<section class="mock" aria-labelledby="s6">
+  <p class="mock-label wrap" id="s6"><b>List page, Sky band.</b> Everything done (0 open, 3 done), so no "Mark all done". "Delete list" focused.</p>
+  <header class="app-header">
+    <div class="wrap topbar">
+        <a class="back" href="overview.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Your lists</a>
+        <div class="account">
+          <a class="avatar" href="settings.html" aria-label="Signed in as Sam Nakamura">SN</a>
+          <form method="post" action="#signout"><button class="text-btn signout" type="submit">Sign out</button></form>
+        </div>
+    </div>
+  </header>
+  <div class="band is-sky">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="band-title-row"><h1 class="band-title">Work</h1><a class="icon-btn band-rename" href="rename-list.html" aria-label="Rename 'Work'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="band-line">
+          <p class="band-meta">0 open</p>
+          <nav class="band-actions" aria-label="List actions">
+            <a class="btn btn-secondary band-new" href="#add"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>New todo</a>
+            <a class="text-btn" href="confirm-clear.html">Clear completed</a>
+            <a class="btn btn-danger btn-icon is-focus" href="confirm-delete-list.html" aria-label="Delete list 'Work'" title="Delete list 'Work'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main class="wrap page is-short"><div class="region">Content region</div></main>
+</section>
+<section class="mock" aria-labelledby="s6b">
+  <p class="mock-label wrap" id="s6b"><b>List page, new empty list.</b> No todos at all: only the Rename pencil and "Delete list".</p>
+  <header class="app-header">
+    <div class="wrap topbar">
+        <a class="back" href="overview.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Your lists</a>
+        <div class="account">
+          <a class="avatar" href="settings.html" aria-label="Signed in as Sam Nakamura">SN</a>
+          <form method="post" action="#signout"><button class="text-btn signout" type="submit">Sign out</button></form>
+        </div>
+    </div>
+  </header>
+  <div class="band is-lilac">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="band-title-row"><h1 class="band-title">Books to read</h1><a class="icon-btn band-rename" href="rename-list.html" aria-label="Rename 'Books to read'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="band-line">
+          <p class="band-meta">0 open</p>
+          <nav class="band-actions" aria-label="List actions">
+            <a class="btn btn-secondary band-new" href="#add"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>New todo</a>
+            <a class="btn btn-danger btn-icon" href="confirm-delete-list.html" aria-label="Delete list 'Books to read'" title="Delete list 'Books to read'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main class="wrap page is-short"><div class="region">Content region</div></main>
+</section>
+<section class="mock" aria-labelledby="s7">
+  <p class="mock-label wrap" id="s7"><b>List page, Peach band, long list name.</b> 200 characters: over 40, so the title steps down to the note size (smaller on phones) and wraps; the band grows.</p>
+  <header class="app-header">
+    <div class="wrap topbar">
+        <a class="back" href="overview.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Your lists</a>
+        <div class="account">
+          <a class="avatar" href="settings.html" aria-label="Signed in as Maximiliana Oyelaran-Featherstonehaugh de la Cruz Whitfield">MW</a>
+          <form method="post" action="#signout"><button class="text-btn signout" type="submit">Sign out</button></form>
+        </div>
+    </div>
+  </header>
+  <div class="band is-peach">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="band-title-row"><h1 class="band-title is-long">Weekend in Porto with the cousins: book the train from Lisbon, find somewhere near Ribeira that takes dogs, and a table at that little seafood place on Rua das Flores before it fills up this Saturday.</h1><a class="icon-btn band-rename" href="rename-list.html" aria-label="Rename 'Weekend in Porto with the cousins: book the train from Lisbon, find somewhere near Ribeira that takes dogs, and a table at that little seafood place on Rua das Flores before it fills up this Saturday.'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 4.4 15.6 7.4M4 16l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.6 15.2 4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="band-line">
+          <p class="band-meta">9 open, <span class="od">3 overdue</span></p>
+          <nav class="band-actions" aria-label="List actions">
+            <a class="btn btn-secondary band-new" href="#add"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>New todo</a>
+            <a class="btn btn-secondary" href="confirm-mark-done.html">Mark all done</a>
+            <a class="text-btn" href="confirm-clear.html">Clear completed</a>
+            <a class="btn btn-danger btn-icon" href="confirm-delete-list.html" aria-label="Delete list 'Weekend in Porto with the cousins: book the train from Lisbon, find somewhere near Ribeira that takes dogs, and a table at that little seafood place on Rua das Flores before it fills up this Saturday.'" title="Delete list 'Weekend in Porto with the cousins: book the train from Lisbon, find somewhere near Ribeira that takes dogs, and a table at that little seafood place on Rua das Flores before it fills up this Saturday.'"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.8 5.6h12.4M8 5.6V4h4v1.6M5.4 5.6l.8 10.6h7.6l.8-10.6M8.4 8.6v4.8M11.6 8.6v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main class="wrap page is-short"><div class="region">Content region</div></main>
+</section>
+
+</body>
+</html>

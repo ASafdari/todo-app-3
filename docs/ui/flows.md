@@ -2,6 +2,8 @@
 
 Status: Approved
 Flows approved 2026-12-13
+Changed 2026-12-13 (owner, foundation round 1): sticky add form on phone and tablet; flashes name the todo; list actions shown in the band; reorder handle per row.
+Changed 2026-12-13 (owner, gate 2): Delete, Edit and Move shown on each row (no More menu); due date set from a calendar icon beside the add field; flash "Open again: <title>" after undoing a tick-off.
 
 <!-- One "## <job>" section per job in the spec: every job, not only the first
      slice's. `review` draws each section as a strip of step cards, so keep
@@ -45,10 +47,10 @@ Google Tasks.
 - Like: Google Tasks: an "Add a task" row at the top of the list, Enter saves and opens the next empty row; Todoist: a quick-add field where the date is optional and secondary to the title
 
 ### Steps
-1. Taps the add field on the list page | 1 tap | Field focused, keyboard up; the optional due date stays folded
+1. Taps the add field on the list page (pinned to the bottom of the viewport on phone and tablet, at the end of the open group from 1024 px) | 1 tap | Field focused, keyboard up; the date pill is shown
 2. Types the title | 1 field | Title typed
-3. Presses Enter or Add | 1 tap | Page reloads at `#add`; the new todo is the last open one, flash "Todo added" above the form, field empty and ready for the next
-4. (Only with a due date) opens "Due date" and picks a date before step 3 | 2 inputs | Date set in the form
+3. Presses Enter or Add | 1 tap | Page reloads at `#add`; the new todo is the last open one, just above the form, flash "Added: <title>" above the form, field empty and ready for the next
+4. (Only with a due date) taps the date pill (beside the field from 480 px; on phone it shows under the field while the add form has focus) and picks a date before step 3 | 2 inputs | Platform date picker opens; the picked date shows in the pill
 
 - Error path: R1 or AC-023 error → the form re-renders with the input kept and the message beside the field; 500 todos → the form is disabled with "A list can hold at most 500 todos." before typing; save failed → form re-rendered with input and "Couldn't save. Try again."
 - Undo or cancel: delete the new todo (with Undo); before submit, clear the field
@@ -88,14 +90,14 @@ Google Tasks.
 ## Fix a todo
 - Who, device, frequency: user · phone or desktop · weekly
 - Data: title up to 200 code points; due date set, changed or cleared
-- Budget: 4 inputs (open edit, change one field, Save) · rare
+- Budget: 3 inputs (Edit, change one field, Save) · rare
 - Bulk path: n/a
 - Screens: List (todos), Edit todo
 - Story: none (rare)
 - Like: Todoist: tapping a task opens its detail with editable title and date; Apple Reminders: tap the title to edit in place, the "i" opens date details
 
 ### Steps
-1. Taps Edit on the todo (or its title) | 1 tap | Edit todo page with title and due date filled in
+1. Taps Edit on the todo's row | 1 tap | Edit todo page with title and due date filled in
 2. Changes the title or the date (or clears the date) | 1–2 fields | Values changed
 3. Taps Save | 1 tap | Back on the list at the todo, flash "Todo updated" above it, overdue badge re-evaluated
 
@@ -105,14 +107,14 @@ Google Tasks.
 ## Delete a todo
 - Who, device, frequency: user · phone · weekly
 - Data: one todo at a time
-- Budget: 1 input on the list (2 if Delete sits behind the edit page or a row menu) · rare
+- Budget: 1 input (Delete on the row) · rare
 - Bulk path: Clear completed (its own job) for done todos
 - Screens: List (todos)
 - Story: none (rare)
 - Like: Google Tasks: delete from the task detail, snackbar Undo; Apple Reminders: swipe left, Delete, no confirmation
 
 ### Steps
-1. Taps Delete on the todo | 1 tap | List reloads at the top of the group, the todo is gone, flash "Todo deleted" with Undo
+1. Taps Delete on the todo's row | 1 tap | List reloads at the top of the group, the todo is gone, flash "Deleted: <title>" with Undo
 
 - Error path: stale → R6 message; already gone → "That item no longer exists."
 - Undo or cancel: Undo in the flash until any other action or page load (AC-029); no confirmation step
@@ -127,7 +129,7 @@ Google Tasks.
 - Like: Gmail and Google Tasks: an Undo in the snackbar right after the action; Todoist: Undo in the toast after completing
 
 ### Steps
-1. Taps Undo in the flash | 1 tap | List reloads at the todo, back in its old position (open again, or restored), flash names it
+1. Taps Undo in the flash | 1 tap | List reloads at the todo, back in its old position; flash "Open again: <title>" after a tick-off, "Restored: <title>" after a delete
 
 - Error path: too late (another action or page load happened) → "This can no longer be undone."; list full at 500 → not restored, AC-022 message
 - Undo or cancel: n/a
@@ -135,19 +137,20 @@ Google Tasks.
 ## Reorder todos or lists
 - Who, device, frequency: user · desktop sometimes, phone rarely · weekly
 - Data: typical 5–20 items in a group, maximum 500 todos or 50 lists
-- Budget: 1 tap per step moved (Move up/down), or 1 drag with JS · rare
-- Bulk path: drag (JS) moves an item any distance in one input; without JS each step is one form post
+- Budget: 1 drag with JS; without JS 1 tap to show the arrows, then 1 tap per step · rare
+- Bulk path: drag (JS, press and hold the reorder handle, phone or desktop) moves an item any distance in one input; without JS each step is one form post
 - Screens: Lists overview, List (todos)
 - Story: none (rare)
 - Like: Apple Reminders: press and drag a row; Todoist: drag handle on hover (desktop), long-press drag on phone
 
 ### Steps
-1. Drags the item by its handle to the new place (JS) | 1 drag | Page reloads with the new order, flash "Moved"
-2. Or taps Move up / Move down on the item (no JS, or one step) | 1 tap per step | Page reloads at the item in its new place
+1. Presses and holds the item's reorder handle and drags it to the new place (JS) | 1 drag | Page reloads with the new order, flash "Moved: <title>"
+2. Or taps the reorder handle | 1 tap | Move up / Move down arrows shown on that row
+3. Taps Move up or Move down | 1 tap per step | Page reloads at the item in its new place, its arrows still shown for the next step
 
 - Error path: stale order → R6 message and current order; the user moves again
 - Undo or cancel: move it back
-- Over budget because: without JS a move of k places costs k posts (AC-040 exchanges neighbours only); drag is the bulk path
+- Over budget because: without JS a move of k places costs 1 + k taps (AC-040 exchanges neighbours only); drag is the bulk path
 
 ## See and reopen completed todos
 - Who, device, frequency: user · phone · weekly
