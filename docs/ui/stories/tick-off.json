@@ -1,0 +1,17 @@
+{
+  "target": "screens/list.html",
+  "budget": 1,
+  "width": 390,
+  "steps": [
+    {
+      "name": "tick-water-the-plants",
+      "do": [{ "click": "role=button[name=\"Mark 'Water the plants' done\"]" }],
+      "expect": [
+        { "selector": "role=list[name=\"Open todos\"] >> nth=0 >> role=listitem >> nth=1", "text": "Replace the hallway bulb" },
+        { "selector": "role=link[name=\"Show 4 completed\"]", "visible": true },
+        { "selector": "role=status", "text": "Done: Water the plants" },
+        { "selector": "role=status >> role=button[name=\"Undo\"]", "visible": true }
+      ]
+    }
+  ]
+}

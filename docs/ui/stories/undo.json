@@ -1,0 +1,21 @@
+{
+  "target": "screens/list.html",
+  "budget": 1,
+  "width": 390,
+  "steps": [
+    {
+      "name": "setup-after-ticking-water-the-plants",
+      "do": [{ "goto": "#state=done-water" }],
+      "expect": [{ "selector": "role=status", "text": "Done: Water the plants" }]
+    },
+    {
+      "name": "tap-undo",
+      "do": [{ "click": "role=status >> role=button[name=\"Undo\"]" }],
+      "expect": [
+        { "selector": "role=list[name=\"Open todos\"] >> nth=0 >> role=listitem >> nth=1", "text": "Water the plants" },
+        { "selector": "role=status", "text": "Open again: Water the plants" },
+        { "selector": "role=link[name=\"Show 3 completed\"]", "visible": true }
+      ]
+    }
+  ]
+}

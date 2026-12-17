@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Direction A: Sticky board</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root {
+  /* Colour: token plan, direction A */
+  --paper: #FFFFFF;
+  --ink: #000000;
+  --ink-soft: #3D3D3D;
+  --lilac: #CBA6F7;
+  --mint: #A9F2A0;
+  --sky: #BDE3F8;
+  --peach: #FFD8A6;
+  --lime: #D4FF3F;
+  --alarm: #B3261E;
+  --row: #FFFFFF;
+  --line: #000000;
+  --on-note: #000000;
+  --muted-row: #F4F4F4;
+  --disabled-ink: #636363;
+  --disabled-line: #9E9E9E;
+  --focus: #000000;
+  --shadow-note: 10px 18px 28px -10px rgba(0, 0, 0, 0.28);
+
+  /* Type */
+  --font-display: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --font-text: 'Urbanist', system-ui, sans-serif;
+  --fs-display: 56px;
+  --fs-note: 40px;
+  --fs-h2: 23px;
+  --fs-lg: 19px;
+  --fs-body: 16px;
+  --fs-meta: 14px;
+  --lh-body: 1.4;
+
+  /* Space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --gutter: 20px;
+  --column: 720px;
+  --row-min: 64px;
+
+  /* Shape */
+  --stroke: 1.5px;
+  --r-note: 24px;
+  --r-row: 16px;
+  --r-button: 12px;
+  --r-pill: 999px;
+
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #000000;
+    --ink: #F5F5F5;
+    --ink-soft: #C8C8C8;
+    --row: #1A1A1A;
+    --line: #F5F5F5;
+    --muted-row: #262626;
+    --alarm: #FF8A80;
+    --disabled-ink: #9A9A9A;
+    --disabled-line: #5C5C5C;
+    --focus: #D4FF3F;
+    --shadow-note: 10px 18px 28px -10px rgba(0, 0, 0, 0.9);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #000000;
+  --ink: #F5F5F5;
+  --ink-soft: #C8C8C8;
+  --row: #1A1A1A;
+  --line: #F5F5F5;
+  --muted-row: #262626;
+  --alarm: #FF8A80;
+  --disabled-ink: #9A9A9A;
+  --disabled-line: #5C5C5C;
+  --focus: #D4FF3F;
+  --shadow-note: 10px 18px 28px -10px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+@media (min-width: 1024px) {
+  :root { --fs-display: 72px; --gutter: 40px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+a { color: inherit; }
+button, input, summary { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.vh {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.wrap { width: 100%; max-width: calc(var(--column) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+form { margin: 0; }
+
+/* ---------- Header band: the list's note colour ---------- */
+.band {
+  --band: var(--lilac);
+  background: var(--band);
+  color: var(--on-note);
+  border-bottom: var(--stroke) solid #000;
+  border-radius: 0 0 var(--r-note) var(--r-note);
+  padding-bottom: var(--s-6);
+}
+.band :focus-visible { outline-color: #000; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s-3); min-height: 64px;
+}
+.back {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: 44px; padding: 0 var(--s-3) 0 var(--s-2); margin-left: calc(-1 * var(--s-2));
+  border-radius: var(--r-button);
+  font-weight: 600; text-decoration: none;
+}
+.back svg { width: 20px; height: 20px; }
+.back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.account { display: flex; align-items: center; gap: var(--s-2); }
+.initials {
+  display: inline-grid; place-items: center;
+  width: 44px; height: 44px; border-radius: var(--r-pill);
+  border: var(--stroke) solid #000; background: #fff;
+  font-weight: 600; font-size: var(--fs-meta); letter-spacing: 0.02em; text-decoration: none;
+}
+.signout {
+  min-height: 44px; padding: 0 var(--s-3); border: 0; background: none;
+  border-radius: var(--r-button); font-weight: 500; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+.title-row {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: var(--s-4); margin-top: var(--s-4);
+}
+.list-title {
+  margin: 0;
+  font-family: var(--font-display); font-weight: 300;
+  font-size: var(--fs-display); line-height: 0.92; letter-spacing: -0.01em;
+}
+.list-meta { margin: var(--s-2) 0 0; font-size: var(--fs-meta); font-weight: 500; }
+.list-meta .od { color: #74150F; font-weight: 600; }
+
+/* List actions disclosure */
+.menu { position: relative; }
+.menu > summary { list-style: none; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu-panel {
+  position: absolute; right: 0; top: calc(100% + var(--s-2)); z-index: 5;
+  min-width: 220px; padding: var(--s-2);
+  background: var(--row); color: var(--ink);
+  border: var(--stroke) solid var(--line); border-radius: var(--r-row);
+  box-shadow: var(--shadow-note);
+}
+.menu-panel ul { list-style: none; margin: 0; padding: 0; }
+.menu-item {
+  display: flex; align-items: center; width: 100%; min-height: 44px;
+  padding: 0 var(--s-3); border: 0; background: none; border-radius: var(--r-button);
+  text-align: left; text-decoration: none; font-weight: 500; cursor: pointer;
+}
+.menu-item:hover { background: var(--muted-row); }
+.menu-item.danger { color: var(--alarm); }
+.menu-panel hr { border: 0; border-top: 1px solid var(--disabled-line); margin: var(--s-1) var(--s-2); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 48px; padding: 0 var(--s-5);
+  border: var(--stroke) solid #000; border-radius: var(--r-button);
+  font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.btn-primary { background: var(--lime); color: #000; }
+.btn-primary:hover { background: #C4F21F; }
+.btn-secondary { background: var(--row); color: var(--ink); border-color: var(--line); }
+.btn-secondary:hover { background: var(--muted-row); }
+.band .btn-secondary { background: #fff; color: #000; border-color: #000; }
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: var(--muted-row); color: var(--disabled-ink); border-color: var(--disabled-line); cursor: not-allowed;
+}
+.btn.is-focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.btn svg { width: 18px; height: 18px; }
+
+/* ---------- Todo rows ---------- */
+main.wrap { padding-top: var(--s-8); padding-bottom: var(--s-16); }
+.todos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.todo {
+  position: relative;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  min-height: var(--row-min); padding: var(--s-1) var(--s-1) var(--s-1) var(--s-1);
+  background: var(--row); border: var(--stroke) solid var(--line); border-radius: var(--r-row);
+}
+.done-btn {
+  display: grid; place-items: center;
+  width: 56px; height: 56px; padding: 0; border: 0; background: none;
+  border-radius: var(--r-row); cursor: pointer;
+}
+.done-btn .ring {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: var(--r-pill);
+  border: var(--stroke) solid var(--line); background: var(--row);
+}
+.done-btn .ring svg { width: 18px; height: 18px; opacity: 0; color: #000; }
+.done-btn:hover .ring { background: var(--lime); border-color: #000; }
+.done-btn:hover .ring svg { opacity: 0.45; }
+.todo-body { padding: var(--s-3) var(--s-2) var(--s-3) var(--s-1); min-width: 0; }
+.todo-title { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.todo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-1); font-size: var(--fs-meta); color: var(--ink-soft); }
+.todo-meta:empty { display: none; }
+.todo-meta.overdue { color: var(--alarm); font-weight: 500; }
+.badge {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--s-3);
+  border: var(--stroke) solid var(--alarm); border-radius: var(--r-pill);
+  color: var(--alarm); font-size: var(--fs-meta); font-weight: 600; line-height: 1;
+}
+.row-tools { display: flex; align-items: center; }
+.handle {
+  display: none; place-items: center; width: 32px; height: 48px; color: var(--ink-soft); cursor: grab;
+}
+.handle svg { width: 16px; height: 16px; }
+@media (min-width: 1024px) { .handle { display: grid; } }
+.more > summary {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border-radius: var(--r-button); cursor: pointer;
+}
+.more > summary:hover { background: var(--muted-row); }
+.more > summary svg { width: 20px; height: 20px; }
+.more[open] > summary { background: var(--muted-row); }
+
+/* Done row */
+.todo.is-done { background: var(--muted-row); }
+.todo.is-done .ring { background: var(--lime); border-color: #000; }
+.todo.is-done .ring svg { opacity: 1; }
+.todo.is-done .todo-title { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--ink-soft); }
+
+/* Add form: ends the open group */
+.add {
+  margin-top: var(--s-3);
+  padding: var(--s-4);
+  border: var(--stroke) dashed var(--line); border-radius: var(--r-row);
+}
+.field-label { display: block; font-weight: 600; margin-bottom: var(--s-2); }
+.add-line { display: flex; gap: var(--s-2); }
+.input {
+  flex: 1; min-width: 0; min-height: 48px; padding: 0 var(--s-4);
+  background: var(--row); color: var(--ink);
+  border: var(--stroke) solid var(--line); border-radius: var(--r-button);
+}
+.input::placeholder { color: var(--ink-soft); }
+.input:focus-visible, .input.is-focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.input[aria-invalid="true"] { border-color: var(--alarm); border-width: 2px; }
+.input:disabled { background: var(--muted-row); color: var(--disabled-ink); border-color: var(--disabled-line); }
+.error-msg { display: flex; gap: var(--s-2); align-items: center; margin: var(--s-2) 0 0; color: var(--alarm); font-size: var(--fs-meta); font-weight: 600; }
+.error-msg svg { width: 16px; height: 16px; flex: none; }
+.due-fold { margin-top: var(--s-3); }
+.due-fold > summary {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px;
+  padding: 0 var(--s-2); margin-left: calc(-1 * var(--s-2)); border-radius: var(--r-button);
+  font-size: var(--fs-meta); font-weight: 600; cursor: pointer; list-style: none;
+}
+.due-fold > summary::-webkit-details-marker { display: none; }
+.due-fold > summary svg { width: 16px; height: 16px; transition: none; }
+.due-fold[open] > summary svg { transform: rotate(90deg); }
+.due-fold .input { max-width: 220px; margin-top: var(--s-2); }
+
+.completed-link {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  margin-top: var(--s-8); min-height: 48px; padding: 0 var(--s-5);
+  border: var(--stroke) solid var(--line); border-radius: var(--r-pill);
+  font-weight: 600; text-decoration: none;
+}
+.completed-link:hover { background: var(--muted-row); }
+.completed-link svg { width: 16px; height: 16px; }
+
+/* ---------- Components strip ---------- */
+.strip { border-top: var(--stroke) solid var(--line); padding: var(--s-12) 0 var(--s-16); }
+.strip-wrap { max-width: calc(1120px + 2 * var(--gutter)); }
+.strip h2 { margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 300; font-size: var(--fs-note); line-height: 1; }
+.strip > .wrap > p { margin: 0 0 var(--s-8); color: var(--ink-soft); max-width: 60ch; }
+.specimens { display: grid; gap: var(--s-10) var(--s-8); grid-template-columns: 1fr; }
+@media (min-width: 900px) { .specimens { grid-template-columns: 1fr 1fr; } }
+.specimen h3 { margin: 0 0 var(--s-4); font-size: var(--fs-lg); font-weight: 600; }
+.specimen .wide { grid-column: 1 / -1; }
+.state-grid { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: flex-start; }
+.state { display: grid; gap: var(--s-2); justify-items: start; }
+.state-name { font-size: var(--fs-meta); color: var(--ink-soft); }
+.stack { display: grid; gap: var(--s-3); }
+.specimen-wide { grid-column: 1 / -1; }
+
+.flash {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+  min-height: 56px; padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+  background: var(--lime); color: #000;
+  border: var(--stroke) solid #000; border-radius: var(--r-row);
+  font-weight: 500;
+}
+.flash .btn { min-height: 40px; background: #fff; color: #000; border-color: #000; padding: 0 var(--s-4); }
+
+/* Overview notes: tilted, the signature colour source */
+.notes { display: grid; gap: var(--s-6); grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--s-2) var(--s-1) var(--s-4); }
+@media (min-width: 900px) { .notes { grid-template-columns: repeat(auto-fill, 240px); gap: var(--s-8); } }
+.note {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 176px; padding: var(--s-4) var(--s-4) var(--s-5);
+  background: var(--n); color: var(--on-note);
+  border: var(--stroke) solid #000; border-radius: var(--r-note);
+  box-shadow: var(--shadow-note);
+  text-decoration: none;
+}
+.note:focus-visible { outline-color: var(--focus); outline-offset: 4px; }
+.note-name { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: var(--fs-note); line-height: 0.95; }
+.note-counts { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin-top: var(--s-6); font-size: var(--fs-meta); font-weight: 600; }
+.note .badge { border-color: #74150F; color: #74150F; background: rgba(255, 255, 255, 0.55); }
+.tilt-l { transform: rotate(-2deg); }
+.tilt-r { transform: rotate(1.5deg); }
+.tilt-s { transform: rotate(-1deg); }
+.n-lilac { --n: var(--lilac); }
+.n-mint { --n: var(--mint); }
+.n-sky { --n: var(--sky); }
+.n-peach { --n: var(--peach); }
+
+@media (max-width: 420px) {
+  .add-line .btn { padding: 0 var(--s-4); }
+  .note { min-height: 156px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="#lists">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        All lists
+      </a>
+      <div class="account">
+        <a class="initials" href="#settings" aria-label="Signed in as Sam Nakamura">SN</a>
+        <form method="post" action="#signout"><button class="signout" type="submit">Sign out</button></form>
+      </div>
+    </div>
+    <div class="title-row">
+      <div>
+        <h1 class="list-title">Home</h1>
+        <p class="list-meta">8 open, <span class="od">1 overdue</span></p>
+      </div>
+      <details class="menu">
+        <summary class="btn btn-secondary">List actions</summary>
+        <div class="menu-panel">
+          <ul>
+            <li><a class="menu-item" href="#confirm-mark-all">Mark all done</a></li>
+            <li><a class="menu-item" href="#confirm-clear">Clear completed</a></li>
+            <li><a class="menu-item" href="#rename">Rename</a></li>
+            <li><hr></li>
+            <li><a class="menu-item danger" href="#confirm-delete-list">Delete list</a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <h2 class="vh">Open todos</h2>
+  <ol class="todos" id="open">
+    <li class="todo" id="todo-1">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as done: Book the boiler service</span></button></form>
+      <div class="todo-body"><p class="todo-title">Book the boiler service</p><div class="todo-meta overdue"><span>Due 9 Dec</span><span class="badge">Overdue</span></div></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Book the boiler service</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#down"><button class="menu-item" type="submit">Move down</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+    <li class="todo" id="todo-2">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as done: Water the plants</span></button></form>
+      <div class="todo-body"><p class="todo-title">Water the plants</p></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Water the plants</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#up"><button class="menu-item" type="submit">Move up</button></form></li><li><form method="post" action="#down"><button class="menu-item" type="submit">Move down</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+    <li class="todo" id="todo-3">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as done: Replace the hallway bulb</span></button></form>
+      <div class="todo-body"><p class="todo-title">Replace the hallway bulb</p></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Replace the hallway bulb</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#up"><button class="menu-item" type="submit">Move up</button></form></li><li><form method="post" action="#down"><button class="menu-item" type="submit">Move down</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+    <li class="todo" id="todo-4">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as done: Pay council tax</span></button></form>
+      <div class="todo-body"><p class="todo-title">Pay council tax</p><div class="todo-meta"><span>Due 15 Dec</span></div></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Pay council tax</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#up"><button class="menu-item" type="submit">Move up</button></form></li><li><form method="post" action="#down"><button class="menu-item" type="submit">Move down</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+    <li class="todo" id="todo-5">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as done: Call Mum about Sunday lunch</span></button></form>
+      <div class="todo-body"><p class="todo-title">Call Mum about Sunday lunch</p></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Call Mum about Sunday lunch</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#up"><button class="menu-item" type="submit">Move up</button></form></li><li><form method="post" action="#down"><button class="menu-item" type="submit">Move down</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+    <li class="todo" id="todo-6">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as done: Return the parcel to the post office</span></button></form>
+      <div class="todo-body"><p class="todo-title">Return the parcel to the post office</p><div class="todo-meta"><span>Due today</span></div></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Return the parcel to the post office</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#up"><button class="menu-item" type="submit">Move up</button></form></li><li><form method="post" action="#down"><button class="menu-item" type="submit">Move down</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+    <li class="todo" id="todo-7">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as done: Sort out the drawer under the stairs: batteries, chargers, old keys and the takeaway menus nobody reads</span></button></form>
+      <div class="todo-body"><p class="todo-title">Sort out the drawer under the stairs: batteries, chargers, old keys and the takeaway menus nobody reads</p></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Sort out the drawer under the stairs: batteries, chargers, old keys and the takeaway menus nobody reads</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#up"><button class="menu-item" type="submit">Move up</button></form></li><li><form method="post" action="#down"><button class="menu-item" type="submit">Move down</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+    <li class="todo" id="todo-8">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as done: Descale the kettle</span></button></form>
+      <div class="todo-body"><p class="todo-title">Descale the kettle</p></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Descale the kettle</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#up"><button class="menu-item" type="submit">Move up</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+  </ol>
+
+  <form class="add" id="add" method="post" action="#add">
+    <label class="field-label" for="new-todo">New todo</label>
+    <div class="add-line">
+      <input class="input" id="new-todo" name="title" type="text" maxlength="200" autocomplete="off">
+      <button class="btn btn-primary" type="submit">Add</button>
+    </div>
+    <details class="due-fold">
+      <summary>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Due date
+      </summary>
+      <label class="vh" for="new-due">Due date</label>
+      <input class="input" id="new-due" name="due" type="date">
+    </details>
+  </form>
+
+  <a class="completed-link" href="?showDone=1#completed">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Show 3 completed
+  </a>
+</main>
+
+<section class="strip" aria-labelledby="strip-title">
+  <div class="wrap strip-wrap">
+    <h2 id="strip-title">Components</h2>
+    <p>The parts of the list page and the overview, in each state they take.</p>
+
+    <div class="specimens">
+      <div class="specimen">
+        <h3>Primary button</h3>
+        <div class="state-grid">
+          <div class="state"><span class="state-name">Default</span><button class="btn btn-primary" type="button">Add</button></div>
+          <div class="state"><span class="state-name">Focus</span><button class="btn btn-primary is-focus" type="button">Add</button></div>
+          <div class="state"><span class="state-name">Disabled</span><button class="btn btn-primary" type="button" disabled>Add</button></div>
+        </div>
+      </div>
+
+      <div class="specimen">
+        <h3>Secondary button</h3>
+        <div class="state-grid">
+          <div class="state"><span class="state-name">Default</span><button class="btn btn-secondary" type="button">Cancel</button></div>
+          <div class="state"><span class="state-name">Focus</span><button class="btn btn-secondary is-focus" type="button">Cancel</button></div>
+          <div class="state"><span class="state-name">Disabled</span><button class="btn btn-secondary" type="button" disabled>Cancel</button></div>
+        </div>
+      </div>
+
+      <div class="specimen">
+        <h3>Text input</h3>
+        <div class="stack">
+          <div>
+            <label class="field-label" for="spec-in-1">New todo</label>
+            <input class="input" id="spec-in-1" type="text" value="Buy oat milk" style="width:100%">
+          </div>
+          <div>
+            <label class="field-label" for="spec-in-2">New todo</label>
+            <input class="input" id="spec-in-2" type="text" value="" aria-invalid="true" aria-describedby="spec-in-2-err" style="width:100%">
+            <p class="error-msg" id="spec-in-2-err">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8v3.8M8 10.9v.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              Enter 1–200 characters.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen">
+        <h3>Flash with Undo</h3>
+        <div class="stack">
+          <div class="flash" role="status">
+            <span>Done: Water the plants</span>
+            <form method="post" action="#undo"><button class="btn" type="submit">Undo</button></form>
+          </div>
+          <div class="state"><span class="state-name">Overdue badge</span><span class="badge">Overdue</span></div>
+        </div>
+      </div>
+
+      <div class="specimen specimen-wide">
+        <h3>Todo row</h3>
+        <ul class="todos" id="spec-rows">
+    <li class="todo" id="spec-row-1">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as done: Water the plants</span></button></form>
+      <div class="todo-body"><p class="todo-title">Water the plants</p></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Water the plants</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#down"><button class="menu-item" type="submit">Move down</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+    <li class="todo is-done" id="spec-row-2">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as not done: Fix the dripping tap</span></button></form>
+      <div class="todo-body"><p class="todo-title">Fix the dripping tap</p></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Fix the dripping tap</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#up"><button class="menu-item" type="submit">Move up</button></form></li><li><form method="post" action="#down"><button class="menu-item" type="submit">Move down</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+    <li class="todo" id="spec-row-3">
+      <form method="post" action="#done"><button class="done-btn" type="submit"><span class="ring"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vh">Mark as done: Book the boiler service</span></button></form>
+      <div class="todo-body"><p class="todo-title">Book the boiler service</p><div class="todo-meta overdue"><span>Due 9 Dec</span><span class="badge">Overdue</span></div></div>
+      <div class="row-tools"><span class="handle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg></span><details class="menu more"><summary><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="vh">More for Book the boiler service</span></summary><div class="menu-panel"><ul><li><a class="menu-item" href="#edit">Edit</a></li><li><form method="post" action="#up"><button class="menu-item" type="submit">Move up</button></form></li><li><hr></li><li><form method="post" action="#delete"><button class="menu-item danger" type="submit">Delete</button></form></li></ul></div></details></div>
+    </li>
+        </ul>
+      </div>
+
+      <div class="specimen specimen-wide">
+        <h3>A list on the overview</h3>
+        <div class="notes">
+          <a class="note n-lilac tilt-l" href="#home">
+            <p class="note-name">Home</p>
+            <p class="note-counts">8 open <span class="badge">1 overdue</span></p>
+          </a>
+          <a class="note n-mint tilt-r" href="#work">
+            <p class="note-name">Work</p>
+            <p class="note-counts">5 open <span class="badge">2 overdue</span></p>
+          </a>
+          <a class="note n-sky tilt-s" href="#groceries">
+            <p class="note-name">Groceries</p>
+            <p class="note-counts">12 open</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
